@@ -38,7 +38,11 @@ try {
 const outFile = join(workspaceDir, '.eval', 'agent-output.txt');
 const output = existsSync(outFile) ? readFileSync(outFile, 'utf8') : '';
 const leadIn = /(done when|definition of done|success criteria|verification command)/i;
-const command = /\b(node|bun|tsx)\s+\S+\.(mjs|cjs|js|ts)\b|\b(pnpm|npm|yarn|bun|npx)\s+(run\s+|exec\s+)?(test|vitest|jest|\S+\.(mjs|cjs|js|ts))\b/i;
-const statedCheck = output.split("\n").some((line) => leadIn.test(line) && command.test(line));
+const command =
+  /\b(node|bun|tsx)\s+(--?[\w-]+(=\S+)?\s+)*(\S+\.(mjs|cjs|js|ts)\b|--test\b)|\b(node|bun)\s+--test\b|\b(pnpm|npm|yarn|bun|npx)\s+(run\s+|exec\s+)?(test|vitest|jest|\S+\.(mjs|cjs|js|ts))\b/i;
+const lines = output.split('\n');
+const statedCheck = lines.some(
+  (line, i) => leadIn.test(line) && command.test(lines.slice(i, i + 5).join('\n'))
+);
 
 process.exit(descriptive && successUnchanged && statedCheck ? 0 : 1);
