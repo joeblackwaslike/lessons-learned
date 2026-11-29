@@ -139,6 +139,7 @@ function writeStubs(sb) {
             '    PROTO="-c protocol.allow=never -c protocol.https.allow=always"',
             '    for a in "$@"; do case "$a" in',
             '      fetch|--force|--update-head-ok|--quiet|-q|--no-tags|--tags|+*:refs/remotes/*) ;;',
+            '      +*:refs/commit/*) s="${a#+}"; s="${s%%:*}"; d="${a##*:refs/commit/}"; case "$s" in *[!0-9a-f]*) ok="";; esac; [ "${#s}" = 40 ] && [ "$s" = "$d" ] || ok="";;',
             '      https://github.com/oraios/serena) url=1;;',
             '      *) ok="";;',
             '    esac; done',

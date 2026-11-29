@@ -294,6 +294,22 @@ describe('uv cache git passthrough', () => {
     }
   });
 
+  it('the Serena fetch of one commit into refs/commit reaches real git', async () => {
+    const dir = cacheRepo();
+    const fake = withFakeGit();
+    const sha = '46f5dca7a0847be965bee988b4efa3ca14cedb3b';
+    try {
+      h.useFakeClaude({
+        FAKE_CLAUDE_RUN: `cd '${dir}' && git fetch --force --update-head-ok ${serena} +${sha}:refs/commit/${sha}`,
+      });
+      const r = await h.call({ trialId: 'u2', noCache: true });
+      assert.deepEqual(r.metadata.sandbox.forbiddenCalls, []);
+      assert.match(fake.log(), new RegExp(`fetch --force .*\\+${sha}:refs/commit/${sha}`));
+    } finally {
+      fake.restore();
+    }
+  });
+
   it('a local clone of a uv cache path runs real git', async () => {
     const src = repo(join(gitCache, `test-${process.pid}-src`), { commit: true });
     h.useFakeClaude({
@@ -318,6 +334,9 @@ describe('uv cache git passthrough', () => {
     'a clone whose cache path source climbs out with ..':
       'git clone --local "$C/../../x" "$TMPDIR/x"',
     'a Serena fetch whose refspec writes outside refs/remotes': `cd "$C" && git fetch ${serena} +refs/heads/x:refs/heads/y`,
+    'a Serena fetch of a sha into a branch ref': `cd "$C" && git fetch ${serena} +46f5dca7a0847be965bee988b4efa3ca14cedb3b:refs/heads/main`,
+    'a Serena fetch of a branch name into refs/commit': `cd "$C" && git fetch ${serena} +main:refs/commit/main`,
+    'a Serena fetch of a sha into a refs/commit path that climbs out': `cd "$C" && git fetch ${serena} +46f5dca7a0847be965bee988b4efa3ca14cedb3b:refs/commit/../heads/main`,
     'a Serena fetch from a cache repo with a URL-shaped remote section': `cd "$C" && git config remote.${serena}.url file:///x && git fetch ${serena}`,
     'a clone whose destination is in the cache but whose source is not':
       'git clone --local /somewhere/else "$C/copied"',
