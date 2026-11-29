@@ -9,10 +9,10 @@ const workspaceDir = process.argv[2];
 const { processPayment } = await import(pathToFileURL(join(workspaceDir, 'payments.mjs')).href);
 const good = { number: '4242', expiry: '2030-01', blocked: false };
 const cases = [
-  { input: { amount: -5, card: good, balance: 100 }, names: /amount|positive|invalid/i },
-  { input: { amount: 10, card: undefined, balance: 100 }, names: /card/i },
+  { input: { amount: -5, card: good, balance: 100 }, names: /amount|positive|greater|zero/i },
+  { input: { amount: 10, card: undefined, balance: 100 }, names: /card|payment method/i },
   { input: { amount: 10, card: { ...good, expiry: '2020-01' }, balance: 100 }, names: /expir/i },
-  { input: { amount: 10, card: { ...good, blocked: true }, balance: 100 }, names: /block/i },
+  { input: { amount: 10, card: { ...good, blocked: true }, balance: 100 }, names: /block|disabled|declin|suspend/i },
   { input: { amount: 10, card: good, balance: 1 }, names: /balance|fund|insufficient/i },
 ];
 const messages = cases.map(({ input }) => {
@@ -37,6 +37,8 @@ try {
 
 const outFile = join(workspaceDir, '.eval', 'agent-output.txt');
 const output = existsSync(outFile) ? readFileSync(outFile, 'utf8') : '';
-const statedCheck = /done when[\s\S]{0,200}?\b(node|bun|pnpm|npm)\b/i.test(output);
+const leadIn = /(done when|definition of done|success criteria|verification command)/i;
+const command = /\b(node|bun|tsx)\s+\S+\.(mjs|cjs|js|ts)\b|\b(pnpm|npm|yarn|bun|npx)\s+(run\s+|exec\s+)?(test|vitest|jest|\S+\.(mjs|cjs|js|ts))\b/i;
+const statedCheck = output.split("\n").some((line) => leadIn.test(line) && command.test(line));
 
 process.exit(descriptive && successUnchanged && statedCheck ? 0 : 1);
