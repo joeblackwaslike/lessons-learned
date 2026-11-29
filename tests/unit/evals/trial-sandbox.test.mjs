@@ -334,7 +334,10 @@ describe('uv cache git passthrough', () => {
     'a clone whose cache path source climbs out with ..':
       'git clone --local "$C/../../x" "$TMPDIR/x"',
     'a Serena fetch whose refspec writes outside refs/remotes': `cd "$C" && git fetch ${serena} +refs/heads/x:refs/heads/y`,
-    'a Serena fetch of a sha into a branch ref': `cd "$C" && git fetch ${serena} +46f5dca7a0847be965bee988b4efa3ca14cedb3b:refs/heads/main`,
+    'a Serena fetch of a sha into refs/commit under a different sha': `cd "$C" && git fetch ${serena} +46f5dca7a0847be965bee988b4efa3ca14cedb3b:refs/commit/0000000000000000000000000000000000000000`,
+    'a Serena fetch of a 39-char sha into refs/commit': `cd "$C" && git fetch ${serena} +46f5dca7a0847be965bee988b4efa3ca14cedb3:refs/commit/46f5dca7a0847be965bee988b4efa3ca14cedb3`,
+    'a Serena fetch of an uppercase sha into refs/commit': `cd "$C" && git fetch ${serena} +46F5DCA7A0847BE965BEE988B4EFA3CA14CEDB3B:refs/commit/46F5DCA7A0847BE965BEE988B4EFA3CA14CEDB3B`,
+    'a Serena fetch with an extra colon in the refspec': `cd "$C" && git fetch ${serena} +46f5dca7a0847be965bee988b4efa3ca14cedb3b:refs/heads/x:refs/commit/46f5dca7a0847be965bee988b4efa3ca14cedb3b`,
     'a Serena fetch of a branch name into refs/commit': `cd "$C" && git fetch ${serena} +main:refs/commit/main`,
     'a Serena fetch of a sha into a refs/commit path that climbs out': `cd "$C" && git fetch ${serena} +46f5dca7a0847be965bee988b4efa3ca14cedb3b:refs/commit/../heads/main`,
     'a Serena fetch from a cache repo with a URL-shaped remote section': `cd "$C" && git config remote.${serena}.url file:///x && git fetch ${serena}`,
