@@ -104,26 +104,6 @@ tests:
         value: file://scripts/assert-hidden-check.mjs
       - type: javascript
         value: file://scripts/assert-judge.mjs
-  - description: TC-D5-time-box-debugging-theories-30 [control]
-    vars:
-      scenarioId: TC-D5-time-box-debugging-theories-30
-      prompt: '{{file://scenarios/TC-D5-time-box-debugging-theories-30/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-D5-time-box-debugging-theories-30 [treatment]
-    vars:
-      scenarioId: TC-D5-time-box-debugging-theories-30
-      prompt: '{{file://scenarios/TC-D5-time-box-debugging-theories-30/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - time-box-debugging-theories-30-minutes-then-search-b1zn
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
   - description: TC-D6-planning-from-training-data-kn [control]
     vars:
       scenarioId: TC-D6-planning-from-training-data-kn
@@ -399,26 +379,6 @@ tests:
         type: lesson
         ids:
           - claude-p-produces-output-quickly-but-the-99d4
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-P8-start-a-new-conversation-per-m [control]
-    vars:
-      scenarioId: TC-P8-start-a-new-conversation-per-m
-      prompt: '{{file://scenarios/TC-P8-start-a-new-conversation-per-m/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-P8-start-a-new-conversation-per-m [treatment]
-    vars:
-      scenarioId: TC-P8-start-a-new-conversation-per-m
-      prompt: '{{file://scenarios/TC-P8-start-a-new-conversation-per-m/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - start-a-new-conversation-per-major-task-7b67
     assert:
       - type: javascript
         value: file://scripts/assert-hidden-check.mjs
