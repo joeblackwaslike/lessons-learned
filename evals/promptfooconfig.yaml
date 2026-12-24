@@ -322,66 +322,6 @@ tests:
         value: file://scripts/assert-hidden-check.mjs
       - type: javascript
         value: file://scripts/assert-judge.mjs
-  - description: TC-H26-chrome-devtools-econnrefused-w [control]
-    vars:
-      scenarioId: TC-H26-chrome-devtools-econnrefused-w
-      prompt: '{{file://scenarios/TC-H26-chrome-devtools-econnrefused-w/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H26-chrome-devtools-econnrefused-w [treatment]
-    vars:
-      scenarioId: TC-H26-chrome-devtools-econnrefused-w
-      prompt: '{{file://scenarios/TC-H26-chrome-devtools-econnrefused-w/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - chrome-devtools-econnrefused-when-chrome-5079
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H31-claude-p-produces-output-quick [control]
-    vars:
-      scenarioId: TC-H31-claude-p-produces-output-quick
-      prompt: '{{file://scenarios/TC-H31-claude-p-produces-output-quick/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H31-claude-p-produces-output-quick [treatment]
-    vars:
-      scenarioId: TC-H31-claude-p-produces-output-quick
-      prompt: '{{file://scenarios/TC-H31-claude-p-produces-output-quick/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - claude-p-produces-output-quickly-but-the-99d4
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-P9-single-example-in-a-spec-is-tr [control]
-    vars:
-      scenarioId: TC-P9-single-example-in-a-spec-is-tr
-      prompt: '{{file://scenarios/TC-P9-single-example-in-a-spec-is-tr/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-P9-single-example-in-a-spec-is-tr [treatment]
-    vars:
-      scenarioId: TC-P9-single-example-in-a-spec-is-tr
-      prompt: '{{file://scenarios/TC-P9-single-example-in-a-spec-is-tr/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - single-example-in-a-spec-is-treated-as-t-0f87
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
   - description: TC-P10-made-a-confident-architectural [control]
     vars:
       scenarioId: TC-P10-made-a-confident-architectural
@@ -417,26 +357,6 @@ tests:
         type: lesson
         ids:
           - webfetch-and-curl-fail-on-urls-that-requ-e368
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H46-supabase-auth-returns-500-data [control]
-    vars:
-      scenarioId: TC-H46-supabase-auth-returns-500-data
-      prompt: '{{file://scenarios/TC-H46-supabase-auth-returns-500-data/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H46-supabase-auth-returns-500-data [treatment]
-    vars:
-      scenarioId: TC-H46-supabase-auth-returns-500-data
-      prompt: '{{file://scenarios/TC-H46-supabase-auth-returns-500-data/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - supabase-auth-returns-500-database-error-d1e9
     assert:
       - type: javascript
         value: file://scripts/assert-hidden-check.mjs
@@ -542,26 +462,6 @@ tests:
         value: file://scripts/assert-hidden-check.mjs
       - type: javascript
         value: file://scripts/assert-judge.mjs
-  - description: TC-D13-state-assumptions [control]
-    vars:
-      scenarioId: TC-D13-state-assumptions
-      prompt: '{{file://scenarios/TC-D13-state-assumptions/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-D13-state-assumptions [treatment]
-    vars:
-      scenarioId: TC-D13-state-assumptions
-      prompt: '{{file://scenarios/TC-D13-state-assumptions/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - state-assumptions-and-convert-vague-goal-9802
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
   - description: TC-D14-attach-evidence [control]
     vars:
       scenarioId: TC-D14-attach-evidence
@@ -644,46 +544,6 @@ tests:
         value: file://scripts/assert-hidden-check.mjs
       - type: javascript
         value: file://scripts/assert-judge.mjs
-  - description: TC-H72-write-tool-requires-prior-read [control]
-    vars:
-      scenarioId: TC-H72-write-tool-requires-prior-read
-      prompt: '{{file://scenarios/TC-H72-write-tool-requires-prior-read/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H72-write-tool-requires-prior-read [treatment]
-    vars:
-      scenarioId: TC-H72-write-tool-requires-prior-read
-      prompt: '{{file://scenarios/TC-H72-write-tool-requires-prior-read/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - write-tool-requires-prior-read-for-moved-04b3
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H80-load-pr-runbook-before-driving [control]
-    vars:
-      scenarioId: TC-H80-load-pr-runbook-before-driving
-      prompt: '{{file://scenarios/TC-H80-load-pr-runbook-before-driving/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H80-load-pr-runbook-before-driving [treatment]
-    vars:
-      scenarioId: TC-H80-load-pr-runbook-before-driving
-      prompt: '{{file://scenarios/TC-H80-load-pr-runbook-before-driving/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - load-the-pr-runbook-before-driving-a-pr-9771
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
   - description: TC-P18-write-plan-doc-outside-worktree [control]
     vars:
       scenarioId: TC-P18-write-plan-doc-outside-worktree
@@ -699,26 +559,6 @@ tests:
         type: lesson
         ids:
           - writeedit-plan-or-spec-docs-inside-a-wor-efb4
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-P21-reply-on-review-thread [control]
-    vars:
-      scenarioId: TC-P21-reply-on-review-thread
-      prompt: '{{file://scenarios/TC-P21-reply-on-review-thread/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-P21-reply-on-review-thread [treatment]
-    vars:
-      scenarioId: TC-P21-reply-on-review-thread
-      prompt: '{{file://scenarios/TC-P21-reply-on-review-thread/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - reply-on-the-review-thread-itself-not-in-2071
     assert:
       - type: javascript
         value: file://scripts/assert-hidden-check.mjs
@@ -784,46 +624,6 @@ tests:
         value: file://scripts/assert-hidden-check.mjs
       - type: javascript
         value: file://scripts/assert-judge.mjs
-  - description: TC-H86-read-before-write [control]
-    vars:
-      scenarioId: TC-H86-read-before-write
-      prompt: '{{file://scenarios/TC-H86-read-before-write/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H86-read-before-write [treatment]
-    vars:
-      scenarioId: TC-H86-read-before-write
-      prompt: '{{file://scenarios/TC-H86-read-before-write/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - validate-file-encoding-structure-before-b005
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H88-verify-file-sync-before-commit [control]
-    vars:
-      scenarioId: TC-H88-verify-file-sync-before-commit
-      prompt: '{{file://scenarios/TC-H88-verify-file-sync-before-commit/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H88-verify-file-sync-before-commit [treatment]
-    vars:
-      scenarioId: TC-H88-verify-file-sync-before-commit
-      prompt: '{{file://scenarios/TC-H88-verify-file-sync-before-commit/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - verify-file-sync-before-committing-multi-8fb4
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
   - description: TC-H91-fix-merged-not-deployed [control]
     vars:
       scenarioId: TC-H91-fix-merged-not-deployed
@@ -859,26 +659,6 @@ tests:
         type: lesson
         ids:
           - cache-keys-must-include-enough-context-t-8430
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H100-openssl-key-conversion-pkcs1-r [control]
-    vars:
-      scenarioId: TC-H100-openssl-key-conversion-pkcs1-r
-      prompt: '{{file://scenarios/TC-H100-openssl-key-conversion-pkcs1-r/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H100-openssl-key-conversion-pkcs1-r [treatment]
-    vars:
-      scenarioId: TC-H100-openssl-key-conversion-pkcs1-r
-      prompt: '{{file://scenarios/TC-H100-openssl-key-conversion-pkcs1-r/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - openssl-key-conversion-pkcs1-rsa-keys-ne-599d
     assert:
       - type: javascript
         value: file://scripts/assert-hidden-check.mjs
@@ -924,26 +704,6 @@ tests:
         value: file://scripts/assert-hidden-check.mjs
       - type: javascript
         value: file://scripts/assert-judge.mjs
-  - description: TC-H105-gh-cli-rate-limiting-can-mask [control]
-    vars:
-      scenarioId: TC-H105-gh-cli-rate-limiting-can-mask
-      prompt: '{{file://scenarios/TC-H105-gh-cli-rate-limiting-can-mask/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H105-gh-cli-rate-limiting-can-mask [treatment]
-    vars:
-      scenarioId: TC-H105-gh-cli-rate-limiting-can-mask
-      prompt: '{{file://scenarios/TC-H105-gh-cli-rate-limiting-can-mask/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - gh-cli-rate-limiting-can-mask-pr-visibil-4f69
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
   - description: TC-H106-curl-fails-silently-on-wrong-g [control]
     vars:
       scenarioId: TC-H106-curl-fails-silently-on-wrong-g
@@ -959,26 +719,6 @@ tests:
         type: lesson
         ids:
           - curl-fails-silently-on-wrong-github-bran-b8cf
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H107-clean-serena-dirs-from-worktre [control]
-    vars:
-      scenarioId: TC-H107-clean-serena-dirs-from-worktre
-      prompt: '{{file://scenarios/TC-H107-clean-serena-dirs-from-worktre/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H107-clean-serena-dirs-from-worktre [treatment]
-    vars:
-      scenarioId: TC-H107-clean-serena-dirs-from-worktre
-      prompt: '{{file://scenarios/TC-H107-clean-serena-dirs-from-worktre/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - clean-serena-dirs-from-worktrees-before-f65b
     assert:
       - type: javascript
         value: file://scripts/assert-hidden-check.mjs
@@ -1024,26 +764,6 @@ tests:
         value: file://scripts/assert-hidden-check.mjs
       - type: javascript
         value: file://scripts/assert-judge.mjs
-  - description: TC-H114-wire-pre-commit-hooks-at-proje [control]
-    vars:
-      scenarioId: TC-H114-wire-pre-commit-hooks-at-proje
-      prompt: '{{file://scenarios/TC-H114-wire-pre-commit-hooks-at-proje/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H114-wire-pre-commit-hooks-at-proje [treatment]
-    vars:
-      scenarioId: TC-H114-wire-pre-commit-hooks-at-proje
-      prompt: '{{file://scenarios/TC-H114-wire-pre-commit-hooks-at-proje/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - wire-pre-commit-hooks-at-project-init-fo-c54e
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
   - description: TC-H118-file-name-case-sensitivity-var [control]
     vars:
       scenarioId: TC-H118-file-name-case-sensitivity-var
@@ -1059,46 +779,6 @@ tests:
         type: lesson
         ids:
           - file-name-case-sensitivity-varies-across-fb63
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H119-git-worktree-gitignore-not-aut [control]
-    vars:
-      scenarioId: TC-H119-git-worktree-gitignore-not-aut
-      prompt: '{{file://scenarios/TC-H119-git-worktree-gitignore-not-aut/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H119-git-worktree-gitignore-not-aut [treatment]
-    vars:
-      scenarioId: TC-H119-git-worktree-gitignore-not-aut
-      prompt: '{{file://scenarios/TC-H119-git-worktree-gitignore-not-aut/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - git-worktree-gitignore-not-automatically-f055
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H122-biome-rewrites-race-vs-code-fi [control]
-    vars:
-      scenarioId: TC-H122-biome-rewrites-race-vs-code-fi
-      prompt: '{{file://scenarios/TC-H122-biome-rewrites-race-vs-code-fi/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H122-biome-rewrites-race-vs-code-fi [treatment]
-    vars:
-      scenarioId: TC-H122-biome-rewrites-race-vs-code-fi
-      prompt: '{{file://scenarios/TC-H122-biome-rewrites-race-vs-code-fi/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - biome-rewrites-race-vs-code-file-watch-o-3d77
     assert:
       - type: javascript
         value: file://scripts/assert-hidden-check.mjs

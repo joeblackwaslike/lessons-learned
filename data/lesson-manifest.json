@@ -2,7 +2,7 @@
   "$schema": "../schemas/manifest.schema.json",
   "type": "lessons-learned-manifest",
   "version": 1,
-  "generatedAt": "2026-12-24T09:56:52.930Z",
+  "generatedAt": "2026-12-24T10:22:29.459Z",
   "config": {
     "injectionBudgetBytes": 4096,
     "maxLessonsPerInjection": 3,
@@ -691,26 +691,22 @@
         "Edit",
         "Write"
       ],
-      "commandRegexSources": [],
-      "commandMatchTarget": "full",
-      "pathRegexSources": [
+      "commandRegexSources": [
         {
-          "source": ".*/[^/]*cache[^/]*",
-          "flags": "i"
+          "source": "\\b(cache|memo)\\w*\\s*[=(.\\[]",
+          "flags": ""
         },
         {
-          "source": ".*/[^/]*Cache[^/]*",
-          "flags": "i"
+          "source": "\\blru_cache\\b",
+          "flags": ""
         },
         {
-          "source": ".*/[^/]*memo[^/]*",
-          "flags": "i"
-        },
-        {
-          "source": ".*/[^/]*Memo[^/]*",
-          "flags": "i"
+          "source": "\\bmemoi[sz]e",
+          "flags": ""
         }
       ],
+      "commandMatchTarget": "full",
+      "pathRegexSources": [],
       "contentRegexSources": [],
       "modelScopeRegexSources": [],
       "outputRegexSources": [],
@@ -1515,11 +1511,21 @@
       "type": "hint",
       "priority": 7,
       "toolNames": [
-        "Bash"
+        "Bash",
+        "Edit",
+        "Write"
       ],
       "commandRegexSources": [
         {
           "source": "vercel\\s+(deploy|env)",
+          "flags": ""
+        },
+        {
+          "source": "\\bcreateAppAuth\\b",
+          "flags": ""
+        },
+        {
+          "source": "BEGIN RSA PRIVATE KEY",
           "flags": ""
         }
       ],
@@ -1775,6 +1781,10 @@
       "commandRegexSources": [
         {
           "source": "eslint-disable.*require",
+          "flags": ""
+        },
+        {
+          "source": "\\brequire\\(",
           "flags": ""
         }
       ],
