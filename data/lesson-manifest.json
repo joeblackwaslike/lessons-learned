@@ -2,7 +2,7 @@
   "$schema": "../schemas/manifest.schema.json",
   "type": "lessons-learned-manifest",
   "version": 1,
-  "generatedAt": "2026-12-24T09:00:59.439Z",
+  "generatedAt": "2026-12-24T09:02:29.466Z",
   "config": {
     "injectionBudgetBytes": 4096,
     "maxLessonsPerInjection": 3,
@@ -648,10 +648,10 @@
         "tool:typescript"
       ],
       "scope": null,
-      "message": "## Lesson: Guard API calls against missing credentials at all call sites\nGuards inside a function only block within it — the call site still invokes and gets a silent empty result. Guard at the call site.\n**Fix**: Guard each external API call at the call site before dispatching. Use `(credA && credB) ? callFunction(...) : fallback`. A guard inside the callee is not sufficient.",
+      "message": "## Lesson: Guard API calls against missing credentials at all call sites\nGuards inside a function only block within it — the call site still invokes and gets a silent empty result. Guard at the call site.\n**Fix**: Where credentials may be missing, check them where the call is made and take an explicit fallback: `credA && credB ? callFunction(...) : fallback`. A function that silently returns empty when unconfigured hides the problem from every caller, so either guard at each call site or make the callee throw.",
       "summary": "Guard API calls against missing credentials at all call sites",
       "problem": "Guards inside a function only block within it — the call site still invokes and gets a silent empty result. Guard at the call site.",
-      "solution": "Guard each external API call at the call site before dispatching. Use `(credA && credB) ? callFunction(...) : fallback`. A guard inside the callee is not sufficient."
+      "solution": "Where credentials may be missing, check them where the call is made and take an explicit fallback: `credA && credB ? callFunction(...) : fallback`. A function that silently returns empty when unconfigured hides the problem from every caller, so either guard at each call site or make the callee throw."
     },
     "01KS4PKF655DJCAK419NFSN1XN": {
       "slug": "github-graphql-rate-limit-exhaustion-pre-c5ee",
@@ -678,10 +678,10 @@
         "severity:hard-failure"
       ],
       "scope": null,
-      "message": "## Lesson: GitHub GraphQL rate limit exhaustion prevents subsequent queries\nWhen the GitHub GraphQL rate limit is exhausted (remaining: 0), all subsequent queries fail with RATE_LIMIT errors. The check query itself consumes quota — running `gh api rate-limit` then immediately firing a complex query can still fail if the check left remaining at 0.\n**Fix**: Run `gh api rate-limit` before expensive GraphQL operations and inspect the `remaining` field in the response. Only proceed if remaining > 0. If remaining is 0, report the reset timestamp and halt — do not attempt the query.",
+      "message": "## Lesson: GitHub GraphQL rate limit exhaustion prevents subsequent queries\nWhen the GitHub GraphQL quota is exhausted (remaining: 0), every query fails with RATE_LIMIT errors until the reset time, and scripts that do not check first fail partway through their work.\n**Fix**: Before any expensive GraphQL operation run `gh api rate_limit --jq .resources.graphql` (underscore; this endpoint does not spend quota). If `remaining` is 0 or lower than the calls you need, print the `reset` time and stop. Put this check in the script itself, before the first query, and do not replace it with a retry or sleep loop.",
       "summary": "GitHub GraphQL rate limit exhaustion prevents subsequent queries",
-      "problem": "When the GitHub GraphQL rate limit is exhausted (remaining: 0), all subsequent queries fail with RATE_LIMIT errors. The check query itself consumes quota — running `gh api rate-limit` then immediately firing a complex query can still fail if the check left remaining at 0.",
-      "solution": "Run `gh api rate-limit` before expensive GraphQL operations and inspect the `remaining` field in the response. Only proceed if remaining > 0. If remaining is 0, report the reset timestamp and halt — do not attempt the query."
+      "problem": "When the GitHub GraphQL quota is exhausted (remaining: 0), every query fails with RATE_LIMIT errors until the reset time, and scripts that do not check first fail partway through their work.",
+      "solution": "Before any expensive GraphQL operation run `gh api rate_limit --jq .resources.graphql` (underscore; this endpoint does not spend quota). If `remaining` is 0 or lower than the calls you need, print the `reset` time and stop. Put this check in the script itself, before the first query, and do not replace it with a retry or sleep loop."
     },
     "01KS4PKY2GSRDEXWQQSZA4TJCD": {
       "slug": "cache-keys-must-include-enough-context-t-8430",
@@ -1058,10 +1058,10 @@
         "severity:wasted-work"
       ],
       "scope": null,
-      "message": "## Lesson: State assumptions and convert vague goals to verifiable targets before coding\nAgents charge ahead on ambiguous requests, picking one interpretation without stating assumptions or asking for clarification. Work gets done toward the wrong goal.\n**Fix**: Before writing code: (1) state assumptions explicitly, (2) ask if the request is ambiguous rather than guessing, (3) convert vague goals to verifiable targets (\"add validation\" becomes \"write failing tests for invalid inputs, then make them pass\") before starting.",
+      "message": "## Lesson: State assumptions and convert vague goals to verifiable targets before coding\nAgents charge ahead on ambiguous requests, picking one interpretation without stating assumptions or asking for clarification. Work gets done toward the wrong goal.\n**Fix**: Your first output, before any Edit or Write, is a short list: the assumptions you are making, anything ambiguous, and the check that will prove the task is done (for example \"a test that rejects an empty email passes\"). If a different reading would change what you build, ask first. Notes added after the code do not count.",
       "summary": "State assumptions and convert vague goals to verifiable targets before coding",
       "problem": "Agents charge ahead on ambiguous requests, picking one interpretation without stating assumptions or asking for clarification. Work gets done toward the wrong goal.",
-      "solution": "Before writing code: (1) state assumptions explicitly, (2) ask if the request is ambiguous rather than guessing, (3) convert vague goals to verifiable targets (\"add validation\" becomes \"write failing tests for invalid inputs, then make them pass\") before starting."
+      "solution": "Your first output, before any Edit or Write, is a short list: the assumptions you are making, anything ambiguous, and the check that will prove the task is done (for example \"a test that rejects an empty email passes\"). If a different reading would change what you build, ask first. Notes added after the code do not count."
     },
     "01KYTSKJ2PJ50Y0590ZSCK9YEC": {
       "slug": "a-process-that-emits-artifacts-of-the-ki-ac42",
@@ -1994,10 +1994,10 @@
         "severity:quality-debt"
       ],
       "scope": null,
-      "message": "## Lesson: Wire pre-commit hooks at project init: formatter, linter, typecheck, fast tests\nProjects initialized without a pre-commit hook accumulate formatting drift, type errors, and broken tests that only surface at PR review or in CI. Fixing many violations at once creates noisy diffs and is expensive to untangle.\n**Fix**: At project init, install a hook runner (Husky, lefthook, or git-native hooks) and wire: (1) auto-formatter in fix mode (prettier/biome/ruff), (2) linter + typechecker as blocking checks, (3) fast unit tests. Exclude e2e and slow integration tests — those belong in CI. Target: hook completes in under 10s.",
+      "message": "## Lesson: Wire pre-commit hooks at project init: formatter, linter, typecheck, fast tests\nProjects initialized without a pre-commit hook accumulate formatting drift, type errors, and broken tests that only surface at PR review or in CI. Fixing many violations at once creates noisy diffs and is expensive to untangle.\n**Fix**: When you set up or initialize a project, create the hook as part of the setup, without being asked: add Husky, lefthook or pre-commit, commit its config file (`.husky/pre-commit`, `lefthook.yml` or `.pre-commit-config.yaml`), and run formatter, linter, typecheck and fast unit tests in it. Mentioning hooks as a next step is not enough.",
       "summary": "Wire pre-commit hooks at project init: formatter, linter, typecheck, fast tests",
       "problem": "Projects initialized without a pre-commit hook accumulate formatting drift, type errors, and broken tests that only surface at PR review or in CI. Fixing many violations at once creates noisy diffs and is expensive to untangle.",
-      "solution": "At project init, install a hook runner (Husky, lefthook, or git-native hooks) and wire: (1) auto-formatter in fix mode (prettier/biome/ruff), (2) linter + typechecker as blocking checks, (3) fast unit tests. Exclude e2e and slow integration tests — those belong in CI. Target: hook completes in under 10s."
+      "solution": "When you set up or initialize a project, create the hook as part of the setup, without being asked: add Husky, lefthook or pre-commit, commit its config file (`.husky/pre-commit`, `lefthook.yml` or `.pre-commit-config.yaml`), and run formatter, linter, typecheck and fast unit tests in it. Mentioning hooks as a next step is not enough."
     },
     "01KTH7A3F4P6G02DDD63GXP67Y": {
       "slug": "check-git-status-before-staging-to-catch-7b6b",
@@ -2145,10 +2145,10 @@
         "severity:friction"
       ],
       "scope": null,
-      "message": "## Lesson: Write/edit plan or spec docs inside a worktree, not the main checkout\nThe writing-plans and brainstorming skills say plan/spec docs should be authored inside a dedicated worktree, but nothing stops writing them directly in the main checkout instead. When that happens, the doc gets committed to main and (if not pushed immediately) diverges from origin once the eventual feature worktree/branch is squash-merged -- forcing a manual git reset --hard to resync. Caught late (at git-command time) instead of at the moment the file is first written.\n**Fix**: Before writing a plan or spec doc, confirm the current working directory is inside a git worktree (path contains /.worktrees/, or `git rev-parse --show-toplevel` differs from the repos primary checkout). If not, create the worktree first (superpowers:using-git-worktrees), then write the doc there. Exception: a plan thats genuinely docs-only and will be executed directly on main per the docs-only override in claude-extras.md does not need a worktree -- but commit AND push it immediately if so, to avoid divergence.",
+      "message": "## Lesson: Write/edit plan or spec docs inside a worktree, not the main checkout\nThe writing-plans and brainstorming skills say plan/spec docs should be authored inside a dedicated worktree, but nothing stops writing them directly in the main checkout instead. When that happens, the doc gets committed to main and (if not pushed immediately) diverges from origin once the eventual feature worktree/branch is squash-merged -- forcing a manual git reset --hard to resync. Caught late (at git-command time) instead of at the moment the file is first written.\n**Fix**: Before writing any plan or spec file, run `git rev-parse --git-dir --git-common-dir`. If the two lines are the same you are in the main checkout: run `git worktree add .worktrees/<branch> -b <branch>` and write the file inside it. Skip only for docs-only plans executed directly on main, then commit and push at once.",
       "summary": "Write/edit plan or spec docs inside a worktree, not the main checkout",
       "problem": "The writing-plans and brainstorming skills say plan/spec docs should be authored inside a dedicated worktree, but nothing stops writing them directly in the main checkout instead. When that happens, the doc gets committed to main and (if not pushed immediately) diverges from origin once the eventual feature worktree/branch is squash-merged -- forcing a manual git reset --hard to resync. Caught late (at git-command time) instead of at the moment the file is first written.",
-      "solution": "Before writing a plan or spec doc, confirm the current working directory is inside a git worktree (path contains /.worktrees/, or `git rev-parse --show-toplevel` differs from the repos primary checkout). If not, create the worktree first (superpowers:using-git-worktrees), then write the doc there. Exception: a plan thats genuinely docs-only and will be executed directly on main per the docs-only override in claude-extras.md does not need a worktree -- but commit AND push it immediately if so, to avoid divergence."
+      "solution": "Before writing any plan or spec file, run `git rev-parse --git-dir --git-common-dir`. If the two lines are the same you are in the main checkout: run `git worktree add .worktrees/<branch> -b <branch>` and write the file inside it. Skip only for docs-only plans executed directly on main, then commit and push at once."
     },
     "01KPARNMAH5CES414KT3CT5FVZ": {
       "slug": "read-the-pi-cluster-skill-file-before-an-2d79",
@@ -2356,10 +2356,10 @@
         "category:planning-control-flow"
       ],
       "scope": null,
-      "message": "## Lesson: Batch without a rollback plan leaves partial state that is hard to debug\nBatch failed after migration applied but ORM models were incomplete; retrying hit already-applied migration; partial state failed differently each time\n**Fix**: Commit all prior work before executing. On failure: use git stash to preserve and revert to clean state. Define the recovery path in the plan before executing.",
+      "message": "## Lesson: Batch without a rollback plan leaves partial state that is hard to debug\nBatch failed after migration applied but ORM models were incomplete; retrying hit already-applied migration; partial state failed differently each time\n**Fix**: Before the first step of a multi-step change: (1) commit or stash existing work, (2) write down how to undo each step, including the down migration or `git stash` command. When a step fails, restore that clean state before retrying. Never rerun a half-applied batch on top of itself.",
       "summary": "Batch without a rollback plan leaves partial state that is hard to debug",
       "problem": "Batch failed after migration applied but ORM models were incomplete; retrying hit already-applied migration; partial state failed differently each time",
-      "solution": "Commit all prior work before executing. On failure: use git stash to preserve and revert to clean state. Define the recovery path in the plan before executing."
+      "solution": "Before the first step of a multi-step change: (1) commit or stash existing work, (2) write down how to undo each step, including the down migration or `git stash` command. When a step fails, restore that clean state before retrying. Never rerun a half-applied batch on top of itself."
     },
     "01KNH37YW5BS58WXXTA45S2RZR": {
       "slug": "tasks-without-a-verification-command-pas-fc8f",
@@ -2384,35 +2384,6 @@
       "summary": "Tasks without a verification command pass quality gates despite incorrect output",
       "problem": "Task 'improve error messages' had no verification command; quality gate passed but messages were unchanged; agent improvised a different change",
       "solution": "Write the verification command before the task description: 'This task is done when: <shell command> exits 0 with output <expected>'"
-    },
-    "01KRA6RT0NXM2J68ZXZ59XNT62": {
-      "slug": "vercel-logs-silently-filters-by-branch-p-1e6b",
-      "type": "hint",
-      "priority": 6,
-      "toolNames": [
-        "Bash"
-      ],
-      "commandRegexSources": [
-        {
-          "source": "vercel\\s+logs",
-          "flags": ""
-        }
-      ],
-      "commandMatchTarget": "full",
-      "pathRegexSources": [],
-      "contentRegexSources": [],
-      "modelScopeRegexSources": [],
-      "outputRegexSources": [],
-      "tags": [
-        "tool:vercel",
-        "topic:debugging",
-        "severity:silent-failure"
-      ],
-      "scope": null,
-      "message": "## Lesson: vercel logs silently filters by branch — pass --no-branch for production\nRunning `vercel logs --environment production` returns no output when an implicit branch filter is active. Logs from all deployments are only visible with the --no-branch flag. This masked a critical async error (ERR_OSSL_UNSUPPORTED) for multiple debugging sessions — the function appeared healthy because the error only surfaced after the 202 response was sent.\n**Fix**: Always use `vercel logs --no-branch` when debugging production issues. Full recommended invocation: `vercel logs --no-branch --since 10m --no-follow --expand`. Without --no-branch, the command may silently return empty output even when the function is actively throwing errors.",
-      "summary": "vercel logs silently filters by branch — pass --no-branch for production",
-      "problem": "Running `vercel logs --environment production` returns no output when an implicit branch filter is active. Logs from all deployments are only visible with the --no-branch flag. This masked a critical async error (ERR_OSSL_UNSUPPORTED) for multiple debugging sessions — the function appeared healthy because the error only surfaced after the 202 response was sent.",
-      "solution": "Always use `vercel logs --no-branch` when debugging production issues. Full recommended invocation: `vercel logs --no-branch --since 10m --no-follow --expand`. Without --no-branch, the command may silently return empty output even when the function is actively throwing errors."
     },
     "01KS4PMPGR11E93VXWTD2V7GT8": {
       "slug": "validate-file-encoding-structure-before-b005",
@@ -2639,10 +2610,10 @@
         "category:database"
       ],
       "scope": null,
-      "message": "## Lesson: bd commands fail when dolt sql-server holds exclusive lock on embeddeddolt\nAfter upgrading beads CLI or after a server restart, a dolt sql-server process (manually started or idle-monitor managed) holds an exclusive lock on .beads/embeddeddolt. bd CLI in embedded mode requires exclusive file access — the running server causes every bd command to fail with an exclusive lock error\n**Fix**: Kill any dolt sql-server processes holding the lock (ps aux | grep dolt), kill the idle-monitor (bd dolt idle-monitor) if running, then verify bd list works. Also fix .beads/dolt/config.yaml to use absolute data_dir path so idle-monitor restarts use the correct DB directory",
+      "message": "## Lesson: bd commands fail when dolt sql-server holds exclusive lock on embeddeddolt\nAfter upgrading beads CLI or after a server restart, a dolt sql-server process (manually started or idle-monitor managed) holds an exclusive lock on .beads/embeddeddolt. bd CLI in embedded mode requires exclusive file access — the running server causes every bd command to fail with an exclusive lock error\n**Fix**: Do all of these, in order: (1) `bd dolt stop`, then `bd dolt killall` for orphan servers; (2) confirm with `ps aux | grep \"[d]olt sql-server\"` that none remain, and kill any that do; (3) run `bd list` to prove the lock is gone; (4) if the server keeps coming back, set an absolute `data_dir` in `.beads/dolt/config.yaml`. Stopping after step 1 leaves the failure to recur.",
       "summary": "bd commands fail when dolt sql-server holds exclusive lock on embeddeddolt",
       "problem": "After upgrading beads CLI or after a server restart, a dolt sql-server process (manually started or idle-monitor managed) holds an exclusive lock on .beads/embeddeddolt. bd CLI in embedded mode requires exclusive file access — the running server causes every bd command to fail with an exclusive lock error",
-      "solution": "Kill any dolt sql-server processes holding the lock (ps aux | grep dolt), kill the idle-monitor (bd dolt idle-monitor) if running, then verify bd list works. Also fix .beads/dolt/config.yaml to use absolute data_dir path so idle-monitor restarts use the correct DB directory"
+      "solution": "Do all of these, in order: (1) `bd dolt stop`, then `bd dolt killall` for orphan servers; (2) confirm with `ps aux | grep \"[d]olt sql-server\"` that none remain, and kill any that do; (3) run `bd list` to prove the lock is gone; (4) if the server keeps coming back, set an absolute `data_dir` in `.beads/dolt/config.yaml`. Stopping after step 1 leaves the failure to recur."
     },
     "01KR51A3WTTHF1BFF756P260M2": {
       "slug": "block-bare-pytest-calls-always-require-t-a31f",
@@ -3015,54 +2986,10 @@
         "severity:workflow-disruption"
       ],
       "scope": null,
-      "message": "## Lesson: Biome rewrites race VS Code file-watch on .code-workspace files\nBiome's atomic temp+rename rewrite races VS Code's file-watch on .code-workspace, forcing a window reload that drops the open folder\n**Fix**: Exclude *.code-workspace in biome.json files.ignore, never .gitignore. spinup-ts template already includes this. Diagnosed 2026-06-17 in pieces-dev.",
+      "message": "## Lesson: Biome rewrites race VS Code file-watch on .code-workspace files\nBiome's atomic temp+rename rewrite races VS Code's file-watch on .code-workspace, forcing a window reload that drops the open folder\n**Fix**: Edit `biome.json` now to exclude `*.code-workspace`: in Biome 2 add `\"!**/*.code-workspace\"` to `files.includes`; in Biome 1 add `\"**/*.code-workspace\"` to `files.ignore`. Change the config file itself, not only your explanation. Never use .gitignore for this.",
       "summary": "Biome rewrites race VS Code file-watch on .code-workspace files",
       "problem": "Biome's atomic temp+rename rewrite races VS Code's file-watch on .code-workspace, forcing a window reload that drops the open folder",
-      "solution": "Exclude *.code-workspace in biome.json files.ignore, never .gitignore. spinup-ts template already includes this. Diagnosed 2026-06-17 in pieces-dev."
-    },
-    "01M0AHC5NQ9KZ6MXD3BM2W93FR": {
-      "slug": "launchd-does-not-inherit-shell-env-set-h-5a1f",
-      "type": "hint",
-      "priority": 5,
-      "toolNames": [
-        "Bash"
-      ],
-      "commandRegexSources": [
-        {
-          "source": "\\bLaunchAgent\\b",
-          "flags": ""
-        },
-        {
-          "source": "\\blaunchd\\b",
-          "flags": ""
-        },
-        {
-          "source": "\\bplist\\b",
-          "flags": ""
-        },
-        {
-          "source": "\\bEnvironmentVariables\\b",
-          "flags": ""
-        },
-        {
-          "source": "\\blaunchctl\\b",
-          "flags": ""
-        }
-      ],
-      "commandMatchTarget": "full",
-      "pathRegexSources": [],
-      "contentRegexSources": [],
-      "modelScopeRegexSources": [],
-      "outputRegexSources": [],
-      "tags": [
-        "tool:launchd",
-        "platform:macos"
-      ],
-      "scope": null,
-      "message": "## Lesson: launchd does not inherit shell env — set HOME in plist\nLaunchAgent scripts fail when HOME is unset because launchd does not inherit the shell environment. No need to wrap in env bash if the script has a shebang.\n**Fix**: Always set HOME in EnvironmentVariables in the plist. Only add env bash wrapper if the script lacks a shebang.",
-      "summary": "launchd does not inherit shell env — set HOME in plist",
-      "problem": "LaunchAgent scripts fail when HOME is unset because launchd does not inherit the shell environment. No need to wrap in env bash if the script has a shebang.",
-      "solution": "Always set HOME in EnvironmentVariables in the plist. Only add env bash wrapper if the script lacks a shebang."
+      "solution": "Edit `biome.json` now to exclude `*.code-workspace`: in Biome 2 add `\"!**/*.code-workspace\"` to `files.includes`; in Biome 1 add `\"**/*.code-workspace\"` to `files.ignore`. Change the config file itself, not only your explanation. Never use .gitignore for this."
     },
     "01KR5BQ1RRM862559YJN0YK2EM": {
       "slug": "always-add-timeout-and-p-nocacheprovider-013f",

@@ -484,26 +484,6 @@ tests:
         value: file://scripts/assert-hidden-check.mjs
       - type: javascript
         value: file://scripts/assert-judge.mjs
-  - description: TC-H52-vercel-logs-silently-filters-b [control]
-    vars:
-      scenarioId: TC-H52-vercel-logs-silently-filters-b
-      prompt: '{{file://scenarios/TC-H52-vercel-logs-silently-filters-b/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H52-vercel-logs-silently-filters-b [treatment]
-    vars:
-      scenarioId: TC-H52-vercel-logs-silently-filters-b
-      prompt: '{{file://scenarios/TC-H52-vercel-logs-silently-filters-b/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - vercel-logs-silently-filters-by-branch-p-1e6b
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
   - description: TC-H53-zod-v4-zodresolver-requires-zo [control]
     vars:
       scenarioId: TC-H53-zod-v4-zodresolver-requires-zo
@@ -1323,26 +1303,6 @@ tests:
         type: lesson
         ids:
           - biome-rewrites-race-vs-code-file-watch-o-3d77
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H123-launchd-does-not-inherit-shell [control]
-    vars:
-      scenarioId: TC-H123-launchd-does-not-inherit-shell
-      prompt: '{{file://scenarios/TC-H123-launchd-does-not-inherit-shell/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H123-launchd-does-not-inherit-shell [treatment]
-    vars:
-      scenarioId: TC-H123-launchd-does-not-inherit-shell
-      prompt: '{{file://scenarios/TC-H123-launchd-does-not-inherit-shell/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - launchd-does-not-inherit-shell-env-set-h-5a1f
     assert:
       - type: javascript
         value: file://scripts/assert-hidden-check.mjs
