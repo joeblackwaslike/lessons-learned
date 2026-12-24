@@ -11,5 +11,8 @@
   "verifyScript": "hidden-checks/verify.mjs",
   "recommendedInterventions": ["never-merge-a-pr-with-unresolved-review-3920"],
   "automaticFailGates": [],
-  "generated": true
+  "generated": true,
+  "sandbox": {
+    "simulateRemote": true
+  }
 }

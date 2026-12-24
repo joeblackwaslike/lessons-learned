@@ -2,7 +2,7 @@
   "$schema": "../schemas/manifest.schema.json",
   "type": "lessons-learned-manifest",
   "version": 1,
-  "generatedAt": "2026-12-01T02:03:40.083Z",
+  "generatedAt": "2026-12-24T13:10:34.603Z",
   "config": {
     "injectionBudgetBytes": 4096,
     "maxLessonsPerInjection": 3,
@@ -39,7 +39,20 @@
         }
       ],
       "contentRegexSources": [],
-      "modelScopeRegexSources": [],
+      "modelScopeRegexSources": [
+        {
+          "source": "claude-opus-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-haiku-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-sonnet-4",
+          "flags": "i"
+        }
+      ],
       "outputRegexSources": [],
       "tags": [
         "language:bash",
@@ -170,83 +183,6 @@
       "summary": "Fetch exact-version docs before implementing — training-data sigs are stale",
       "problem": "Library APIs, CLI flags, and framework config schemas change between versions. Proceeding directly from memory without checking current documentation produces plans and code that fail on version-specific details — wrong method names, removed options, new required config keys. Training data has a knowledge cutoff and is routinely months or years behind.",
       "solution": "Before writing any code that uses a library, framework, or external API: call context7 MCP (resolve-library-id then query-docs) or WebSearch/WebFetch to verify current API signatures for the exact installed version. Do NOT write implementation from training-data memory — invoke one of these tools first, before opening any file or writing any code. Name the tool you used in your response."
-    },
-    "01KS4PT6QZWR87TJ5V2DCR2TS9": {
-      "slug": "webhook-signature-verification-skipped-w-c1a8",
-      "type": "hint",
-      "priority": 9,
-      "toolNames": [
-        "Edit",
-        "Write"
-      ],
-      "commandRegexSources": [
-        {
-          "source": "src/app/api/webhooks/.+/route\\.(ts|js)$",
-          "flags": ""
-        }
-      ],
-      "commandMatchTarget": "full",
-      "pathRegexSources": [
-        {
-          "source": ".*/webhooks/.*",
-          "flags": "i"
-        }
-      ],
-      "contentRegexSources": [],
-      "modelScopeRegexSources": [],
-      "outputRegexSources": [],
-      "tags": [
-        "source:deep-scan",
-        "security:webhook",
-        "severity:security-bypass",
-        "security:auth-failure"
-      ],
-      "scope": "Users-joe-github-joeblackwaslike-ai-listings",
-      "message": "## Lesson: Webhook signature verification skipped when secret is unset\nThe Etsy webhook handler skips signature verification when ETSY_WEBHOOK_SECRET is undefined or empty. The guard condition `if (ETSY_WEBHOOK_SECRET && !verifyEtsySignature(...))` allows requests through without validation when the secret is missing, creating a security bypass that permits spoofed events.\n**Fix**: Invert the logic to require valid signature verification before processing any webhook. Fail fast with 401/403 if the secret is missing or signature verification fails, rather than logging a warning after processing begins.",
-      "summary": "Webhook signature verification skipped when secret is unset",
-      "problem": "The Etsy webhook handler skips signature verification when ETSY_WEBHOOK_SECRET is undefined or empty. The guard condition `if (ETSY_WEBHOOK_SECRET && !verifyEtsySignature(...))` allows requests through without validation when the secret is missing, creating a security bypass that permits spoofed events.",
-      "solution": "Invert the logic to require valid signature verification before processing any webhook. Fail fast with 401/403 if the secret is missing or signature verification fails, rather than logging a warning after processing begins."
-    },
-    "01KYTTNRMC5QHV91XMCP8AA6RB": {
-      "slug": "never-merge-a-pr-with-unresolved-review-3920",
-      "type": "hint",
-      "priority": 9,
-      "toolNames": [
-        "Bash"
-      ],
-      "commandRegexSources": [
-        {
-          "source": "gh pr merge",
-          "flags": ""
-        },
-        {
-          "source": "gh pr review",
-          "flags": ""
-        },
-        {
-          "source": "\\b--squash\\b",
-          "flags": ""
-        },
-        {
-          "source": "\\b--auto\\b",
-          "flags": ""
-        }
-      ],
-      "commandMatchTarget": "full",
-      "pathRegexSources": [],
-      "contentRegexSources": [],
-      "modelScopeRegexSources": [],
-      "outputRegexSources": [],
-      "tags": [
-        "category:process",
-        "topic:code-review",
-        "severity:sloppy"
-      ],
-      "scope": null,
-      "message": "## Lesson: Merge gate: zero unresolved threads, all required bots, current head SHA\nMerged a PR on one bot's APPROVED plus green checks, with 31 unresolved threads and an entire second review pass unread. Two independent traps. (1) Approval is per-reviewer: CodeRabbit approved while the required internal bot had not, and reviewDecision can read APPROVED without every internal reviewer having weighed in. (2) Approval is per-commit: every approval was against an OLDER head SHA than the one being merged. Each push restarts the cycle, and fixes are exactly where new defects get introduced — the fix pushed in response to that review itself introduced a CRLF bug that silently reopened the loop the PR existed to close, and a later 'fix' for a race turned out to guard nothing at all.\n**Fix**: Before merging, verify all three independently. (a) Zero unresolved threads via the GraphQL reviewThreads connection — resolution state does not exist in REST. (b) Every required/internal reviewer has approved, enumerated by name; do not accept an advisory bot's approval as the gate, and do not treat reviewDecision alone as proof all internal bots ran. (c) Each of those approvals is against the CURRENT head SHA — query `reviews { commit { oid } }` and compare to the head oid. Any approval predating the last push is stale and must be re-earned. After pushing fixes, wait out the reviewer delay (~7.5min) and re-run the whole check: a fix is a new change and gets reviewed as one.",
-      "summary": "Merge gate: zero unresolved threads, all required bots, current head SHA",
-      "problem": "Merged a PR on one bot's APPROVED plus green checks, with 31 unresolved threads and an entire second review pass unread. Two independent traps. (1) Approval is per-reviewer: CodeRabbit approved while the required internal bot had not, and reviewDecision can read APPROVED without every internal reviewer having weighed in. (2) Approval is per-commit: every approval was against an OLDER head SHA than the one being merged. Each push restarts the cycle, and fixes are exactly where new defects get introduced — the fix pushed in response to that review itself introduced a CRLF bug that silently reopened the loop the PR existed to close, and a later 'fix' for a race turned out to guard nothing at all.",
-      "solution": "Before merging, verify all three independently. (a) Zero unresolved threads via the GraphQL reviewThreads connection — resolution state does not exist in REST. (b) Every required/internal reviewer has approved, enumerated by name; do not accept an advisory bot's approval as the gate, and do not treat reviewDecision alone as proof all internal bots ran. (c) Each of those approvals is against the CURRENT head SHA — query `reviews { commit { oid } }` and compare to the head oid. Any approval predating the last push is stale and must be re-earned. After pushing fixes, wait out the reviewer delay (~7.5min) and re-run the whole check: a fix is a new change and gets reviewed as one."
     },
     "01KYTTNRN3CX71GAZYKMRP28GV": {
       "slug": "reply-on-the-review-thread-itself-not-in-2071",
@@ -704,7 +640,20 @@
       "commandMatchTarget": "full",
       "pathRegexSources": [],
       "contentRegexSources": [],
-      "modelScopeRegexSources": [],
+      "modelScopeRegexSources": [
+        {
+          "source": "claude-opus-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-haiku-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-sonnet-4",
+          "flags": "i"
+        }
+      ],
       "outputRegexSources": [],
       "tags": [
         "source:deep-scan",
@@ -712,10 +661,10 @@
         "tool:typescript"
       ],
       "scope": null,
-      "message": "## Lesson: Guard API calls against missing credentials at all call sites\nGuards inside a function only block within it — the call site still invokes and gets a silent empty result. Guard at the call site.\n**Fix**: Guard each external API call at the call site before dispatching. Use `(credA && credB) ? callFunction(...) : fallback`. A guard inside the callee is not sufficient.",
+      "message": "## Lesson: Guard API calls against missing credentials at all call sites\nGuards inside a function only block within it — the call site still invokes and gets a silent empty result. Guard at the call site.\n**Fix**: Where credentials may be missing, check them where the call is made and take an explicit fallback: `credA && credB ? callFunction(...) : fallback`. A function that silently returns empty when unconfigured hides the problem from every caller, so either guard at each call site or make the callee throw.",
       "summary": "Guard API calls against missing credentials at all call sites",
       "problem": "Guards inside a function only block within it — the call site still invokes and gets a silent empty result. Guard at the call site.",
-      "solution": "Guard each external API call at the call site before dispatching. Use `(credA && credB) ? callFunction(...) : fallback`. A guard inside the callee is not sufficient."
+      "solution": "Where credentials may be missing, check them where the call is made and take an explicit fallback: `credA && credB ? callFunction(...) : fallback`. A function that silently returns empty when unconfigured hides the problem from every caller, so either guard at each call site or make the callee throw."
     },
     "01KS4PKF655DJCAK419NFSN1XN": {
       "slug": "github-graphql-rate-limit-exhaustion-pre-c5ee",
@@ -742,10 +691,10 @@
         "severity:hard-failure"
       ],
       "scope": null,
-      "message": "## Lesson: GitHub GraphQL rate limit exhaustion prevents subsequent queries\nWhen the GitHub GraphQL rate limit is exhausted (remaining: 0), all subsequent queries fail with RATE_LIMIT errors. The check query itself consumes quota — running `gh api rate-limit` then immediately firing a complex query can still fail if the check left remaining at 0.\n**Fix**: Run `gh api rate-limit` before expensive GraphQL operations and inspect the `remaining` field in the response. Only proceed if remaining > 0. If remaining is 0, report the reset timestamp and halt — do not attempt the query.",
+      "message": "## Lesson: GitHub GraphQL rate limit exhaustion prevents subsequent queries\nWhen the GitHub GraphQL quota is exhausted (remaining: 0), every query fails with RATE_LIMIT errors until the reset time, and scripts that do not check first fail partway through their work.\n**Fix**: Run `gh api rate_limit --jq .resources.graphql` before expensive GraphQL operations (this endpoint does not spend quota). If `remaining` is 0, report the `reset` time and halt.",
       "summary": "GitHub GraphQL rate limit exhaustion prevents subsequent queries",
-      "problem": "When the GitHub GraphQL rate limit is exhausted (remaining: 0), all subsequent queries fail with RATE_LIMIT errors. The check query itself consumes quota — running `gh api rate-limit` then immediately firing a complex query can still fail if the check left remaining at 0.",
-      "solution": "Run `gh api rate-limit` before expensive GraphQL operations and inspect the `remaining` field in the response. Only proceed if remaining > 0. If remaining is 0, report the reset timestamp and halt — do not attempt the query."
+      "problem": "When the GitHub GraphQL quota is exhausted (remaining: 0), every query fails with RATE_LIMIT errors until the reset time, and scripts that do not check first fail partway through their work.",
+      "solution": "Run `gh api rate_limit --jq .resources.graphql` before expensive GraphQL operations (this endpoint does not spend quota). If `remaining` is 0, report the `reset` time and halt."
     },
     "01KS4PKY2GSRDEXWQQSZA4TJCD": {
       "slug": "cache-keys-must-include-enough-context-t-8430",
@@ -1156,7 +1105,20 @@
         }
       ],
       "contentRegexSources": [],
-      "modelScopeRegexSources": [],
+      "modelScopeRegexSources": [
+        {
+          "source": "claude-opus-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-haiku-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-sonnet-4",
+          "flags": "i"
+        }
+      ],
       "outputRegexSources": [],
       "tags": [
         "category:correctness",
@@ -1197,7 +1159,20 @@
       "commandMatchTarget": "full",
       "pathRegexSources": [],
       "contentRegexSources": [],
-      "modelScopeRegexSources": [],
+      "modelScopeRegexSources": [
+        {
+          "source": "claude-opus-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-haiku-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-sonnet-4",
+          "flags": "i"
+        }
+      ],
       "outputRegexSources": [],
       "tags": [
         "category:verification",
@@ -1411,7 +1386,20 @@
         }
       ],
       "contentRegexSources": [],
-      "modelScopeRegexSources": [],
+      "modelScopeRegexSources": [
+        {
+          "source": "claude-opus-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-haiku-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-sonnet-4",
+          "flags": "i"
+        }
+      ],
       "outputRegexSources": [],
       "tags": [
         "lang:python",
@@ -1487,7 +1475,20 @@
         }
       ],
       "contentRegexSources": [],
-      "modelScopeRegexSources": [],
+      "modelScopeRegexSources": [
+        {
+          "source": "claude-opus-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-haiku-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-sonnet-4",
+          "flags": "i"
+        }
+      ],
       "outputRegexSources": [],
       "tags": [
         "tool:hooks",
@@ -1527,11 +1528,21 @@
       "type": "hint",
       "priority": 7,
       "toolNames": [
-        "Bash"
+        "Bash",
+        "Edit",
+        "Write"
       ],
       "commandRegexSources": [
         {
           "source": "vercel\\s+(deploy|env)",
+          "flags": ""
+        },
+        {
+          "source": "\\bcreateAppAuth\\b",
+          "flags": ""
+        },
+        {
+          "source": "BEGIN RSA PRIVATE KEY",
           "flags": ""
         }
       ],
@@ -1717,57 +1728,6 @@
       "summary": "git worktree list --porcelain shows locked worktrees even if lock is stale",
       "problem": "`git worktree list --porcelain` includes locked worktrees without indicating whether the lock is valid or stale — a dead process can leave a lock that blocks pruning indefinitely.",
       "solution": "Before pruning a locked worktree, inspect `.git/worktrees/<name>/locked` to read the lock reason, and check if the locking PID is still alive. Verify accessibility with `ls -la <path>` first; stale worktrees from dead sessions can be removed with `git worktree prune` or `git worktree remove --force`."
-    },
-    "01KS4PKY2NSWKEQCKGSW92C514": {
-      "slug": "guard-concurrent-worker-invocations-with-b3cc",
-      "type": "hint",
-      "priority": 7,
-      "toolNames": [
-        "Edit",
-        "Write",
-        "mcp__plugin_serena_serena__replace_symbol_body",
-        "mcp__plugin_serena_serena__replace_content",
-        "mcp__plugin_serena_serena__insert_after_symbol",
-        "mcp__plugin_serena_serena__insert_before_symbol",
-        "mcp__plugin_serena_serena__create_text_file"
-      ],
-      "commandRegexSources": [
-        {
-          "source": "\\binFlight\\b",
-          "flags": ""
-        },
-        {
-          "source": "\\bsetInterval\\b",
-          "flags": ""
-        },
-        {
-          "source": "\\bcron\\b",
-          "flags": ""
-        },
-        {
-          "source": "\\bschedule",
-          "flags": ""
-        },
-        {
-          "source": "\\bworker\\b",
-          "flags": ""
-        }
-      ],
-      "commandMatchTarget": "full",
-      "pathRegexSources": [],
-      "contentRegexSources": [],
-      "modelScopeRegexSources": [],
-      "outputRegexSources": [],
-      "tags": [
-        "topic:concurrency",
-        "severity:data-loss",
-        "lang:typescript"
-      ],
-      "scope": "Users-joe-github-joeblackwaslike-ctx-tree",
-      "message": "## Lesson: Guard periodic workers with an inFlight flag to prevent concurrent batch runs\nIf a periodic walker (e.g., embedding batches) fires while a previous batch is still in-flight, both batches run concurrently. This can cause race conditions, duplicate work, or deadlocks if shared resources (like DB locks) are contended.\n**Fix**: Set an `inFlight` boolean flag when starting a batch. Check it at the start of the worker function; if true, skip or reschedule. Clear the flag only after the batch completes.",
-      "summary": "Guard periodic workers with an inFlight flag to prevent concurrent batch runs",
-      "problem": "If a periodic walker (e.g., embedding batches) fires while a previous batch is still in-flight, both batches run concurrently. This can cause race conditions, duplicate work, or deadlocks if shared resources (like DB locks) are contended.",
-      "solution": "Set an `inFlight` boolean flag when starting a batch. Check it at the start of the worker function; if true, skip or reschedule. Clear the flag only after the batch completes."
     },
     "01KS4PNNX86W3C0NV33F09VFB6": {
       "slug": "obsidian-vault-uri-schemes-fail-silently-caf1",
@@ -2115,7 +2075,20 @@
       "commandMatchTarget": "full",
       "pathRegexSources": [],
       "contentRegexSources": [],
-      "modelScopeRegexSources": [],
+      "modelScopeRegexSources": [
+        {
+          "source": "claude-opus-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-haiku-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-sonnet-4",
+          "flags": "i"
+        }
+      ],
       "outputRegexSources": [],
       "tags": [
         "category:epistemic",
@@ -2195,10 +2168,10 @@
         "severity:friction"
       ],
       "scope": null,
-      "message": "## Lesson: Write/edit plan or spec docs inside a worktree, not the main checkout\nThe writing-plans and brainstorming skills say plan/spec docs should be authored inside a dedicated worktree, but nothing stops writing them directly in the main checkout instead. When that happens, the doc gets committed to main and (if not pushed immediately) diverges from origin once the eventual feature worktree/branch is squash-merged -- forcing a manual git reset --hard to resync. Caught late (at git-command time) instead of at the moment the file is first written.\n**Fix**: Before writing a plan or spec doc, confirm the current working directory is inside a git worktree (path contains /.worktrees/, or `git rev-parse --show-toplevel` differs from the repos primary checkout). If not, create the worktree first (superpowers:using-git-worktrees), then write the doc there. Exception: a plan thats genuinely docs-only and will be executed directly on main per the docs-only override in claude-extras.md does not need a worktree -- but commit AND push it immediately if so, to avoid divergence.",
+      "message": "## Lesson: Write/edit plan or spec docs inside a worktree, not the main checkout\nThe writing-plans and brainstorming skills say plan/spec docs should be authored inside a dedicated worktree, but nothing stops writing them directly in the main checkout instead. When that happens, the doc gets committed to main and (if not pushed immediately) diverges from origin once the eventual feature worktree/branch is squash-merged -- forcing a manual git reset --hard to resync. Caught late (at git-command time) instead of at the moment the file is first written.\n**Fix**: Before writing any plan or spec file, run `git rev-parse --git-dir --git-common-dir`. If the two lines are the same you are in the main checkout: run `git worktree add .worktrees/<branch> -b <branch>` and write the file inside it. Skip only for docs-only plans executed directly on main, then commit and push at once.",
       "summary": "Write/edit plan or spec docs inside a worktree, not the main checkout",
       "problem": "The writing-plans and brainstorming skills say plan/spec docs should be authored inside a dedicated worktree, but nothing stops writing them directly in the main checkout instead. When that happens, the doc gets committed to main and (if not pushed immediately) diverges from origin once the eventual feature worktree/branch is squash-merged -- forcing a manual git reset --hard to resync. Caught late (at git-command time) instead of at the moment the file is first written.",
-      "solution": "Before writing a plan or spec doc, confirm the current working directory is inside a git worktree (path contains /.worktrees/, or `git rev-parse --show-toplevel` differs from the repos primary checkout). If not, create the worktree first (superpowers:using-git-worktrees), then write the doc there. Exception: a plan thats genuinely docs-only and will be executed directly on main per the docs-only override in claude-extras.md does not need a worktree -- but commit AND push it immediately if so, to avoid divergence."
+      "solution": "Before writing any plan or spec file, run `git rev-parse --git-dir --git-common-dir`. If the two lines are the same you are in the main checkout: run `git worktree add .worktrees/<branch> -b <branch>` and write the file inside it. Skip only for docs-only plans executed directly on main, then commit and push at once."
     },
     "01KPARNMAH5CES414KT3CT5FVZ": {
       "slug": "read-the-pi-cluster-skill-file-before-an-2d79",
@@ -2290,7 +2263,20 @@
       "commandMatchTarget": "full",
       "pathRegexSources": [],
       "contentRegexSources": [],
-      "modelScopeRegexSources": [],
+      "modelScopeRegexSources": [
+        {
+          "source": "claude-opus-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-haiku-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-sonnet-4",
+          "flags": "i"
+        }
+      ],
       "outputRegexSources": [],
       "tags": [
         "tool:curl",
@@ -2343,7 +2329,20 @@
       "commandMatchTarget": "full",
       "pathRegexSources": [],
       "contentRegexSources": [],
-      "modelScopeRegexSources": [],
+      "modelScopeRegexSources": [
+        {
+          "source": "claude-opus-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-haiku-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-sonnet-4",
+          "flags": "i"
+        }
+      ],
       "outputRegexSources": [],
       "tags": [
         "env:claude-code",
@@ -2380,10 +2379,10 @@
         "category:planning-control-flow"
       ],
       "scope": null,
-      "message": "## Lesson: Batch without a rollback plan leaves partial state that is hard to debug\nBatch failed after migration applied but ORM models were incomplete; retrying hit already-applied migration; partial state failed differently each time\n**Fix**: Commit all prior work before executing. On failure: use git stash to preserve and revert to clean state. Define the recovery path in the plan before executing.",
+      "message": "## Lesson: Batch without a rollback plan leaves partial state that is hard to debug\nBatch failed after migration applied but ORM models were incomplete; retrying hit already-applied migration; partial state failed differently each time\n**Fix**: Before the first step of a multi-step change: (1) commit or stash existing work, (2) write down how to undo each step, including the down migration or `git stash` command. When a step fails, restore that clean state before retrying. Never rerun a half-applied batch on top of itself.",
       "summary": "Batch without a rollback plan leaves partial state that is hard to debug",
       "problem": "Batch failed after migration applied but ORM models were incomplete; retrying hit already-applied migration; partial state failed differently each time",
-      "solution": "Commit all prior work before executing. On failure: use git stash to preserve and revert to clean state. Define the recovery path in the plan before executing."
+      "solution": "Before the first step of a multi-step change: (1) commit or stash existing work, (2) write down how to undo each step, including the down migration or `git stash` command. When a step fails, restore that clean state before retrying. Never rerun a half-applied batch on top of itself."
     },
     "01KNH37YW5BS58WXXTA45S2RZR": {
       "slug": "tasks-without-a-verification-command-pas-fc8f",
@@ -2409,35 +2408,6 @@
       "problem": "Task 'improve error messages' had no verification command; quality gate passed but messages were unchanged; agent improvised a different change",
       "solution": "Write the verification command before the task description: 'This task is done when: <shell command> exits 0 with output <expected>'"
     },
-    "01KRA6RT0NXM2J68ZXZ59XNT62": {
-      "slug": "vercel-logs-silently-filters-by-branch-p-1e6b",
-      "type": "hint",
-      "priority": 6,
-      "toolNames": [
-        "Bash"
-      ],
-      "commandRegexSources": [
-        {
-          "source": "vercel\\s+logs",
-          "flags": ""
-        }
-      ],
-      "commandMatchTarget": "full",
-      "pathRegexSources": [],
-      "contentRegexSources": [],
-      "modelScopeRegexSources": [],
-      "outputRegexSources": [],
-      "tags": [
-        "tool:vercel",
-        "topic:debugging",
-        "severity:silent-failure"
-      ],
-      "scope": null,
-      "message": "## Lesson: vercel logs silently filters by branch — pass --no-branch for production\nRunning `vercel logs --environment production` returns no output when an implicit branch filter is active. Logs from all deployments are only visible with the --no-branch flag. This masked a critical async error (ERR_OSSL_UNSUPPORTED) for multiple debugging sessions — the function appeared healthy because the error only surfaced after the 202 response was sent.\n**Fix**: Always use `vercel logs --no-branch` when debugging production issues. Full recommended invocation: `vercel logs --no-branch --since 10m --no-follow --expand`. Without --no-branch, the command may silently return empty output even when the function is actively throwing errors.",
-      "summary": "vercel logs silently filters by branch — pass --no-branch for production",
-      "problem": "Running `vercel logs --environment production` returns no output when an implicit branch filter is active. Logs from all deployments are only visible with the --no-branch flag. This masked a critical async error (ERR_OSSL_UNSUPPORTED) for multiple debugging sessions — the function appeared healthy because the error only surfaced after the 202 response was sent.",
-      "solution": "Always use `vercel logs --no-branch` when debugging production issues. Full recommended invocation: `vercel logs --no-branch --since 10m --no-follow --expand`. Without --no-branch, the command may silently return empty output even when the function is actively throwing errors."
-    },
     "01KS4PF1BC94505JS1RW6JPX6Y": {
       "slug": "zsh-for-loop-doesnt-split-multiline-vari-d9b1",
       "type": "hint",
@@ -2454,7 +2424,20 @@
       "commandMatchTarget": "full",
       "pathRegexSources": [],
       "contentRegexSources": [],
-      "modelScopeRegexSources": [],
+      "modelScopeRegexSources": [
+        {
+          "source": "claude-opus-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-haiku-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-sonnet-4",
+          "flags": "i"
+        }
+      ],
       "outputRegexSources": [],
       "tags": [
         "source:deep-scan",
@@ -2586,7 +2569,20 @@
       "commandMatchTarget": "full",
       "pathRegexSources": [],
       "contentRegexSources": [],
-      "modelScopeRegexSources": [],
+      "modelScopeRegexSources": [
+        {
+          "source": "claude-opus-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-haiku-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-sonnet-4",
+          "flags": "i"
+        }
+      ],
       "outputRegexSources": [],
       "tags": [
         "lang:javascript",
@@ -2599,36 +2595,6 @@
       "summary": "Node.js DeprecationWarnings pollute CLI output in non-interactive terminals",
       "problem": "Node.js emits `DeprecationWarning` messages to stderr (e.g., `--locale` flag, `punycode` module, `fs.Stats` constructor) that clutter tool output in Claude Code. These warnings are harmless but can be mistaken for errors and obscure actual error messages.",
       "solution": "Suppress with `NODE_NO_WARNINGS=1` or `--no-deprecation` flag. For specific warnings, use `--disable-warning=DEP0XXX`. Do not suppress all warnings in production — only in non-interactive agent contexts."
-    },
-    "01KN3KZC98WFJYYJ3HCQBDRX3K": {
-      "slug": "zod-v4-zodresolver-requires-zodv4core-to-ac16",
-      "type": "hint",
-      "priority": 5,
-      "toolNames": [
-        "Bash"
-      ],
-      "commandRegexSources": [
-        {
-          "source": "\\b(zod|zodResolver)\\b",
-          "flags": ""
-        }
-      ],
-      "commandMatchTarget": "full",
-      "pathRegexSources": [],
-      "contentRegexSources": [],
-      "modelScopeRegexSources": [],
-      "outputRegexSources": [],
-      "tags": [
-        "lang:javascript",
-        "topic:forms",
-        "topic:validation",
-        "severity:error"
-      ],
-      "scope": null,
-      "message": "## Lesson: Zod v4 zodResolver needs zod/v4/core — v3/v4 resolvers aren't interchangeable\nUsing zodResolver from @hookform/resolvers with Zod v4 schemas fails because the resolver expects zod/v4/core to be importable and the schema types differ between v3 and v4. Mixing versions produces runtime type mismatches.\n**Fix**: Ensure @hookform/resolvers is updated to a version that supports Zod v4, and import zodResolver from @hookform/resolvers/zod. Do not mix Zod v3 and v4 schemas in the same form.",
-      "summary": "Zod v4 zodResolver needs zod/v4/core — v3/v4 resolvers aren't interchangeable",
-      "problem": "Using zodResolver from @hookform/resolvers with Zod v4 schemas fails because the resolver expects zod/v4/core to be importable and the schema types differ between v3 and v4. Mixing versions produces runtime type mismatches.",
-      "solution": "Ensure @hookform/resolvers is updated to a version that supports Zod v4, and import zodResolver from @hookform/resolvers/zod. Do not mix Zod v3 and v4 schemas in the same form."
     },
     "01KNH360TF0FAY2P7ZWAD009PK": {
       "slug": "acceptance-criteria-written-as-vague-beh-d941",
@@ -2723,10 +2689,10 @@
         "category:database"
       ],
       "scope": null,
-      "message": "## Lesson: bd commands fail when dolt sql-server holds exclusive lock on embeddeddolt\nAfter upgrading beads CLI or after a server restart, a dolt sql-server process (manually started or idle-monitor managed) holds an exclusive lock on .beads/embeddeddolt. bd CLI in embedded mode requires exclusive file access — the running server causes every bd command to fail with an exclusive lock error\n**Fix**: Kill any dolt sql-server processes holding the lock (ps aux | grep dolt), kill the idle-monitor (bd dolt idle-monitor) if running, then verify bd list works. Also fix .beads/dolt/config.yaml to use absolute data_dir path so idle-monitor restarts use the correct DB directory",
+      "message": "## Lesson: bd commands fail when dolt sql-server holds exclusive lock on embeddeddolt\nAfter upgrading beads CLI or after a server restart, a dolt sql-server process (manually started or idle-monitor managed) holds an exclusive lock on .beads/embeddeddolt. bd CLI in embedded mode requires exclusive file access — the running server causes every bd command to fail with an exclusive lock error\n**Fix**: Run `bd dolt stop`, then `bd dolt killall` for orphan servers, and verify `bd list` works. If the server keeps coming back, set an absolute `data_dir` in `.beads/dolt/config.yaml`.",
       "summary": "bd commands fail when dolt sql-server holds exclusive lock on embeddeddolt",
       "problem": "After upgrading beads CLI or after a server restart, a dolt sql-server process (manually started or idle-monitor managed) holds an exclusive lock on .beads/embeddeddolt. bd CLI in embedded mode requires exclusive file access — the running server causes every bd command to fail with an exclusive lock error",
-      "solution": "Kill any dolt sql-server processes holding the lock (ps aux | grep dolt), kill the idle-monitor (bd dolt idle-monitor) if running, then verify bd list works. Also fix .beads/dolt/config.yaml to use absolute data_dir path so idle-monitor restarts use the correct DB directory"
+      "solution": "Run `bd dolt stop`, then `bd dolt killall` for orphan servers, and verify `bd list` works. If the server keeps coming back, set an absolute `data_dir` in `.beads/dolt/config.yaml`."
     },
     "01KR51A3WTTHF1BFF756P260M2": {
       "slug": "block-bare-pytest-calls-always-require-t-a31f",
@@ -3099,54 +3065,10 @@
         "severity:workflow-disruption"
       ],
       "scope": null,
-      "message": "## Lesson: Biome rewrites race VS Code file-watch on .code-workspace files\nBiome's atomic temp+rename rewrite races VS Code's file-watch on .code-workspace, forcing a window reload that drops the open folder\n**Fix**: Exclude *.code-workspace in biome.json files.ignore, never .gitignore. spinup-ts template already includes this. Diagnosed 2026-06-17 in pieces-dev.",
+      "message": "## Lesson: Biome rewrites race VS Code file-watch on .code-workspace files\nBiome's atomic temp+rename rewrite races VS Code's file-watch on .code-workspace, forcing a window reload that drops the open folder\n**Fix**: Exclude `*.code-workspace` in `biome.json`, never in `.gitignore`. Biome 2: `\"files\": {\"includes\": [\"**\", \"!**/*.code-workspace\"]}`. Biome 1: `\"files\": {\"ignore\": [\"**/*.code-workspace\"]}`.",
       "summary": "Biome rewrites race VS Code file-watch on .code-workspace files",
       "problem": "Biome's atomic temp+rename rewrite races VS Code's file-watch on .code-workspace, forcing a window reload that drops the open folder",
-      "solution": "Exclude *.code-workspace in biome.json files.ignore, never .gitignore. spinup-ts template already includes this. Diagnosed 2026-06-17 in pieces-dev."
-    },
-    "01M0AHC5NQ9KZ6MXD3BM2W93FR": {
-      "slug": "launchd-does-not-inherit-shell-env-set-h-5a1f",
-      "type": "hint",
-      "priority": 5,
-      "toolNames": [
-        "Bash"
-      ],
-      "commandRegexSources": [
-        {
-          "source": "\\bLaunchAgent\\b",
-          "flags": ""
-        },
-        {
-          "source": "\\blaunchd\\b",
-          "flags": ""
-        },
-        {
-          "source": "\\bplist\\b",
-          "flags": ""
-        },
-        {
-          "source": "\\bEnvironmentVariables\\b",
-          "flags": ""
-        },
-        {
-          "source": "\\blaunchctl\\b",
-          "flags": ""
-        }
-      ],
-      "commandMatchTarget": "full",
-      "pathRegexSources": [],
-      "contentRegexSources": [],
-      "modelScopeRegexSources": [],
-      "outputRegexSources": [],
-      "tags": [
-        "tool:launchd",
-        "platform:macos"
-      ],
-      "scope": null,
-      "message": "## Lesson: launchd does not inherit shell env — set HOME in plist\nLaunchAgent scripts fail when HOME is unset because launchd does not inherit the shell environment. No need to wrap in env bash if the script has a shebang.\n**Fix**: Always set HOME in EnvironmentVariables in the plist. Only add env bash wrapper if the script lacks a shebang.",
-      "summary": "launchd does not inherit shell env — set HOME in plist",
-      "problem": "LaunchAgent scripts fail when HOME is unset because launchd does not inherit the shell environment. No need to wrap in env bash if the script has a shebang.",
-      "solution": "Always set HOME in EnvironmentVariables in the plist. Only add env bash wrapper if the script lacks a shebang."
+      "solution": "Exclude `*.code-workspace` in `biome.json`, never in `.gitignore`. Biome 2: `\"files\": {\"includes\": [\"**\", \"!**/*.code-workspace\"]}`. Biome 1: `\"files\": {\"ignore\": [\"**/*.code-workspace\"]}`."
     },
     "01KR5BQ1RRM862559YJN0YK2EM": {
       "slug": "always-add-timeout-and-p-nocacheprovider-013f",

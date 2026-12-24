@@ -39,5 +39,12 @@ describe('eval workspace manifest', () => {
     const lesson = Object.values(evalManifest.lessons).find(l => l.slug === scoped.slug);
     assert.ok(lesson, 'scoped lesson should be present in the eval manifest');
     assert.equal(lesson.scope ?? null, null);
+
+    const settings = JSON.parse(readFileSync(join(workspace, '.claude', 'settings.json'), 'utf8'));
+    const inject = settings.hooks.PreToolUse.find(entry =>
+      entry.hooks[0].command.includes('pretooluse-lesson-inject')
+    );
+    const shipped = JSON.parse(readFileSync(join(root, 'hooks', 'hooks.json'), 'utf8'));
+    assert.equal(inject.matcher, shipped.hooks.PreToolUse[0].matcher);
   });
 });

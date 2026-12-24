@@ -139,7 +139,7 @@ const lessonsSeen = persistSeenState(sessionId, seen);
 
 const target = command
   ? `\`${command.slice(0, 80)}${command.length > 80 ? '...' : ''}\``
-  : `${toolName}: ${filePath}`;
+  : [toolName, filePath].filter(Boolean).join(': ');
 
 const count = injected.length;
 const summary = `[lessons-learned] ${count} lesson${count > 1 ? 's' : ''} matched for ${target}`;

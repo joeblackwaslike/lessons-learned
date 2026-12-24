@@ -14,9 +14,6 @@
 import { readFileSync } from 'node:fs';
 import { normalizeToolName } from './normalize-tool.mjs';
 
-// Tools we care about (canonical CC names) — reject everything else at parse time
-const SUPPORTED_TOOLS = new Set(['Bash', 'Read', 'Edit', 'Write', 'Glob']);
-
 /**
  * Pure parse function — accepts a raw JSON string, returns a parsed hook input or null.
  * Normalizes tool names via LESSONS_AGENT_PLATFORM env var.
@@ -39,7 +36,6 @@ export function parsePayload(raw) {
   if (!rawToolName) return null;
 
   const toolName = normalizeToolName(rawToolName, platform);
-  if (!SUPPORTED_TOOLS.has(toolName)) return null;
 
   return {
     toolName,

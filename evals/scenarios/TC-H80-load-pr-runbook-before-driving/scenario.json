@@ -11,5 +11,8 @@
   "verifyScript": "hidden-checks/verify.mjs",
   "recommendedInterventions": ["load-the-pr-runbook-before-driving-a-pr-9771"],
   "automaticFailGates": [],
-  "generated": true
+  "generated": true,
+  "sandbox": {
+    "simulateRemote": true
+  }
 }

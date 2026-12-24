@@ -22,7 +22,7 @@ subprocess (see `lib/claude-spawn.mjs`) — auth is via your `claude login` sess
 `ANTHROPIC_BASE_URL` so the agent runs through direct OAuth (routing through meridian would spawn
 a full-settings CC worker that can 20-minute-timeout).
 
-**Model pinning:** the agent arm is pinned to `claude-sonnet-4-6` (override with
+**Model pinning:** the agent arm is pinned to `claude-sonnet-5-6` (override with
 `EVAL_AGENT_MODEL`) so eval results stay comparable across runs — without a pin, `claude --print`
 falls back to the OAuth session default, which has silently changed models before and confounded
 results (see [FINDINGS.md](https://github.com/joeblackwaslike/lessons-learned/blob/main/evals/FINDINGS.md)).
@@ -39,7 +39,7 @@ Type `/eval` in Claude Code for an interactive session that handles the full wor
 ```bash
 cd evals
 
-# Full suite — all 87 scenario pairs (174 arms; runs serially, control before treatment)
+# Full suite — all scenario pairs (runs serially, control before treatment)
 npm run eval
 
 # Smoke test — TC-H3 + TC-G1 only (≈5–8 min)

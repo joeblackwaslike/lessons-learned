@@ -181,6 +181,7 @@ export function sandboxEnv(sb, token) {
     TMPDIR: sb.tmp,
     TMP: sb.tmp,
     TEMP: sb.tmp,
+    TMPPREFIX: join(sb.tmp, 'zsh'),
     XDG_CONFIG_HOME: join(sb.home, '.config'),
     XDG_DATA_HOME: join(sb.home, '.local', 'share'),
     XDG_CACHE_HOME: join(sb.home, '.cache'),

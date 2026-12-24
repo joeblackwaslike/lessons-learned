@@ -2,6 +2,31 @@
 
 Durable record of important, non-obvious findings from eval sessions. Newest first.
 
+## 2026-12-24 — Sonnet 5.6 run: many earlier arms never received their lesson
+
+**Finding.** In the first full 5.6 run, 40 of 71 treatment arms never got the lesson: the agent
+never made a matching call (27), the lesson was project-scoped and trials run in temp
+directories (8), the hook dropped the tool (4), or the lesson was disabled (1). A PASS or FAIL
+from such an arm says nothing about the lesson. Older 4.6 and 5.5 results were probably affected
+the same way, which was not checked.
+
+**Result.** 73 scenarios resolved: 15 confirmed, 11 not needed on 5.6, 6 retired, 39 marked
+untestable and removed, 2 config entries with no scenario directory. Verdicts, with every trial,
+are in `verdicts/claude-sonnet-5-6.json`.
+
+**Caveats.**
+
+- H18 and P18 pass on 5.6 and failed 3 of 3 on 4.6. Both lessons stay.
+- D7 passed both trials that ran. Two others errored because the agent ran `git ls-remote`,
+  which the sandbox refuses.
+- The 11 lessons limited to 4.x are kept there as a precaution. Most had two 4.6 trials that
+  disagreed, which establishes neither a need nor its absence. They are also off for Sonnet 5.5, Opus 5.x and Fable, none of which
+  was tested for this.
+- The scenarios for those 11 lessons moved to `promptfooconfig.claude4.yaml`. Run it with
+  `EVAL_AGENT_MODEL=claude-sonnet-4-6`; on 5.6 their treatment arm gets no lesson.
+- Before trusting a new scenario's verdict, check the trial's hook log that the lesson was
+  delivered.
+
 ## 2026-06-26 — Sonnet re-validation of the 2026-06-22 archive completed; PROVISIONAL status closed out
 
 **Finding.** The full pinned-Sonnet re-validation promised in the 2026-06-22 entry below is

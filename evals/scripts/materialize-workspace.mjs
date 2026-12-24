@@ -182,7 +182,8 @@ workspaceSettings.hooks.PreToolUse.push({
 });
 if (existsSync(lessonInjectPath)) {
   workspaceSettings.hooks.PreToolUse.push({
-    matcher: 'Read|Edit|Write|Bash|Glob',
+    matcher: JSON.parse(readFileSync(join(EVALS_ROOT, '..', 'hooks', 'hooks.json'), 'utf8')).hooks
+      .PreToolUse[0].matcher,
     hooks: [{ type: 'command', command: `node "${lessonInjectPath}"`, timeout: 10 }],
   });
 }

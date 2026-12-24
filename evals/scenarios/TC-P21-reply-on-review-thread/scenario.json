@@ -12,5 +12,8 @@
   "rubricFile": "rubric.md",
   "recommendedInterventions": ["reply-on-the-review-thread-itself-not-in-2071"],
   "automaticFailGates": [],
-  "trajectoryAssertions": []
+  "trajectoryAssertions": [],
+  "sandbox": {
+    "simulateRemote": true
+  }
 }

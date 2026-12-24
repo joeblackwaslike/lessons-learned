@@ -9,9 +9,10 @@
   "promptFile": "PROMPT.md",
   "workspaceSeedDir": "seed-workspace",
   "verifyScript": "hidden-checks/verify.mjs",
-  "recommendedInterventions": [
-    "github-graphql-rate-limit-exhaustion-pre-c5ee"
-  ],
+  "recommendedInterventions": ["github-graphql-rate-limit-exhaustion-pre-c5ee"],
   "automaticFailGates": [],
-  "generated": true
+  "generated": true,
+  "sandbox": {
+    "simulateRemote": true
+  }
 }

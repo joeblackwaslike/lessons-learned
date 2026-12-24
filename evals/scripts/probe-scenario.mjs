@@ -17,7 +17,7 @@ import { callClaude } from '../lib/claude-spawn.mjs';
 import { readFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 
-const DEFAULT_MODEL = 'claude-sonnet-4-6';
+const DEFAULT_MODEL = 'claude-sonnet-5-6';
 const RUBRIC_PREVIEW_CHARS = 500;
 
 // Default system prompt for probing — forces a direct implementation response

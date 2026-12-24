@@ -193,3 +193,14 @@ describe('hook pipeline: injection', () => {
     );
   });
 });
+
+describe('hook pipeline: tools without a command or file path', () => {
+  it('injects a pattern-less lesson for an Agent call', async () => {
+    const { stdout, exitCode } = await run(HOOK_SCRIPT, {
+      stdin: makePayload({ tool_name: 'Agent', tool_input: { prompt: 'explore the repo' } }),
+      env: { LESSONS_MANIFEST_PATH: join(PLUGIN_ROOT, 'data', 'lesson-manifest.json') },
+    });
+    assert.equal(exitCode, 0);
+    assert.match(JSON.parse(stdout).hookSpecificOutput.additionalContext, /matched for Agent /);
+  });
+});

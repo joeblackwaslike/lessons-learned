@@ -16,7 +16,7 @@
 
 _Real `/lessons:manage` conversation and a real PreToolUse injection, not staged — see [`website/static/demo.tape`](website/static/demo.tape) to reproduce it._
 
-**137 active lessons** · **87 eval scenarios** measuring whether injection actually changes behavior · **37 pages** of docs · **4 platforms** (Claude Code, Codex CLI, Gemini CLI, opencode)
+**99 active lessons** · **15 shown to change Claude Sonnet 5.6 behavior** in A/B evals · **37 pages** of docs · **4 platforms** (Claude Code, Codex CLI, Gemini CLI, opencode)
 
 ```bash
 # Step 1 — add the marketplace (once per machine)
@@ -231,7 +231,7 @@ Injecting a warning is easy. Knowing whether it _changed the agent's behavior_
 is the hard part — so lessons-learned has an eval harness for that, not just
 for the plugin's plumbing.
 
-**87 hand-crafted scenarios** in [`evals/`](evals/), each graded on 3 tiers:
+**15 live scenarios** in [`evals/`](evals/), each graded on 3 tiers:
 
 | Tier | Checks                          | How                                                                  |
 | ---- | ------------------------------- | -------------------------------------------------------------------- |
@@ -242,6 +242,19 @@ for the plugin's plumbing.
 Every scenario runs a **control arm** (no lesson) against a **treatment arm**
 (lesson injected) so a pass means the lesson caused the fix, not that the
 model would have gotten it right anyway.
+
+### What has been tested
+
+Results for Claude Sonnet 5.6, run on 2026-12-24:
+
+| Lessons | Result                                                         |
+| ------: | -------------------------------------------------------------- |
+|      15 | Changed the agent's behavior in at least 2 of 3 trials         |
+|      11 | Not needed on 5.6, so only 4.x models still receive them       |
+|      73 | No working eval yet (18 are tied to the author's own projects) |
+
+Opus, Haiku and Fable were not tested. Per-scenario results are in
+[`claude-sonnet-5-6.json`](evals/verdicts/claude-sonnet-5-6.json).
 
 That measurement infrastructure has caught real bugs in itself. The eval
 provider once silently ran the agent arm on a different, stronger model than

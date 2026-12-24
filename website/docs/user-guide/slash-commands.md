@@ -258,7 +258,7 @@ Each eval scenario has a **control** run (no intervention) and a **treatment** r
 
 Claude asks what to run:
 
-- **All scenarios** — full suite, all 87 scenario pairs
+- **All scenarios** — full suite, all scenario pairs
 - **Smoke test** — TC-H3 + TC-G1 only (~5–8 min)
 - **Specific scenarios** — e.g. `TC-D1, TC-H3`
 - **Generate new** — create scenarios for a specific lesson
