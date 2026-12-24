@@ -53,9 +53,10 @@ describe('parsePayload', () => {
     assert.equal(parsePayload(raw), null);
   });
 
-  it('returns null for unsupported tool name (cc platform)', () => {
-    const raw = makePayload({ tool_name: 'WebSearch' });
-    assert.equal(parsePayload(raw), null);
+  it('passes every tool name through, so lessons keyed on any tool can match', () => {
+    for (const tool of ['Agent', 'WebFetch', 'ExitPlanMode', 'Grep', 'mcp__x__replace_content']) {
+      assert.equal(parsePayload(makePayload({ tool_name: tool }))?.toolName, tool);
+    }
   });
 
   it('accepts Read, Edit, Write, Glob tool names', () => {
@@ -88,9 +89,9 @@ describe('parsePayload', () => {
     assert.equal(result?.toolName, 'Bash');
   });
 
-  it('returns null for unsupported Codex tool with unknown mapping', () => {
+  it('keeps the raw name of a Codex tool with no mapping', () => {
     process.env.LESSONS_AGENT_PLATFORM = 'codex';
     const raw = makePayload({ tool_name: 'view_diff' });
-    assert.equal(parsePayload(raw), null);
+    assert.equal(parsePayload(raw)?.toolName, 'view_diff');
   });
 });

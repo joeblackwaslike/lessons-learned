@@ -29,7 +29,7 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "Read|Edit|Write|Bash|Glob|Grep|mcp__plugin_serena_serena__.*",
+        "matcher": "Read|Edit|Write|Bash|Glob|Grep|Agent|TodoWrite|WebFetch|WebSearch|ExitPlanMode|mcp__plugin_serena_serena__.*",
         "hooks": [
           {
             "type": "command",
