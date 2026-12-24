@@ -19,7 +19,8 @@ are in `verdicts/claude-sonnet-5-6.json`.
 - H18 and P18 pass on 5.6 and failed 3 of 3 on 4.6. Both lessons stay.
 - D7 passed both trials that ran. Two others errored because the agent ran `git ls-remote`,
   which the sandbox refuses.
-- The 11 lessons limited to 4.x are also off for Sonnet 5.5, Opus 5.x and Fable, none of which
+- The 11 lessons limited to 4.x are kept there as a precaution. Most had two 4.6 trials that
+  disagreed, which establishes neither a need nor its absence. They are also off for Sonnet 5.5, Opus 5.x and Fable, none of which
   was tested for this.
 - The scenarios for those 11 lessons moved to `promptfooconfig.claude4.yaml`. Run it with
   `EVAL_AGENT_MODEL=claude-sonnet-4-6`; on 5.6 their treatment arm gets no lesson.

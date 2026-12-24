@@ -22,7 +22,7 @@ Of 99 active lessons, 15 changed what Sonnet 5.6 did in at least 2 of 3 trials, 
 
 - 4 lessons archived because Sonnet 4.6 and 5.6 both do the right thing without them.
 - 2 lessons archived as inaccurate (a deprecated Vercel CLI flag, and a claim that `launchd` leaves `HOME` unset).
-- 11 lessons limited to `claude-opus-4`, which also covers Sonnet and Haiku 4.x. Models newer than that no longer receive them.
+- 11 lessons limited to `claude-opus-4`, which also covers Sonnet and Haiku 4.x. Models newer than that no longer receive them. They stay on 4.x as a precaution: most of their 4.6 trials were split, so a need there is not established.
 - Commands or config corrected in the GitHub rate limit, `bd dolt` and Biome ignore lessons.
 
 ### Added
