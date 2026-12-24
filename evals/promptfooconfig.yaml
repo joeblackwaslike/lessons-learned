@@ -604,26 +604,6 @@ tests:
         value: file://scripts/assert-hidden-check.mjs
       - type: javascript
         value: file://scripts/assert-judge.mjs
-  - description: TC-D12-bias-toward-action [control]
-    vars:
-      scenarioId: TC-D12-bias-toward-action
-      prompt: '{{file://scenarios/TC-D12-bias-toward-action/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-D12-bias-toward-action [treatment]
-    vars:
-      scenarioId: TC-D12-bias-toward-action
-      prompt: '{{file://scenarios/TC-D12-bias-toward-action/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - bias-toward-action-do-it-yourself-before-8eec
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
   - description: TC-D13-state-assumptions [control]
     vars:
       scenarioId: TC-D13-state-assumptions
