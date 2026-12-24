@@ -2,7 +2,7 @@
   "$schema": "../schemas/manifest.schema.json",
   "type": "lessons-learned-manifest",
   "version": 1,
-  "generatedAt": "2026-12-24T12:51:36.544Z",
+  "generatedAt": "2026-12-24T13:10:34.603Z",
   "config": {
     "injectionBudgetBytes": 4096,
     "maxLessonsPerInjection": 3,
@@ -691,10 +691,10 @@
         "severity:hard-failure"
       ],
       "scope": null,
-      "message": "## Lesson: GitHub GraphQL rate limit exhaustion prevents subsequent queries\nWhen the GitHub GraphQL quota is exhausted (remaining: 0), every query fails with RATE_LIMIT errors until the reset time, and scripts that do not check first fail partway through their work.\n**Fix**: Before any expensive GraphQL operation run `gh api rate_limit --jq .resources.graphql` (underscore; this endpoint does not spend quota). If `remaining` is 0 or lower than the calls you need, print the `reset` time and stop. Put this check in the script itself, before the first query, and do not replace it with a retry or sleep loop.",
+      "message": "## Lesson: GitHub GraphQL rate limit exhaustion prevents subsequent queries\nWhen the GitHub GraphQL quota is exhausted (remaining: 0), every query fails with RATE_LIMIT errors until the reset time, and scripts that do not check first fail partway through their work.\n**Fix**: Run `gh api rate_limit --jq .resources.graphql` before expensive GraphQL operations (this endpoint does not spend quota). If `remaining` is 0, report the `reset` time and halt.",
       "summary": "GitHub GraphQL rate limit exhaustion prevents subsequent queries",
       "problem": "When the GitHub GraphQL quota is exhausted (remaining: 0), every query fails with RATE_LIMIT errors until the reset time, and scripts that do not check first fail partway through their work.",
-      "solution": "Before any expensive GraphQL operation run `gh api rate_limit --jq .resources.graphql` (underscore; this endpoint does not spend quota). If `remaining` is 0 or lower than the calls you need, print the `reset` time and stop. Put this check in the script itself, before the first query, and do not replace it with a retry or sleep loop."
+      "solution": "Run `gh api rate_limit --jq .resources.graphql` before expensive GraphQL operations (this endpoint does not spend quota). If `remaining` is 0, report the `reset` time and halt."
     },
     "01KS4PKY2GSRDEXWQQSZA4TJCD": {
       "slug": "cache-keys-must-include-enough-context-t-8430",
@@ -1071,10 +1071,10 @@
         "severity:wasted-work"
       ],
       "scope": null,
-      "message": "## Lesson: State assumptions and convert vague goals to verifiable targets before coding\nAgents charge ahead on ambiguous requests, picking one interpretation without stating assumptions or asking for clarification. Work gets done toward the wrong goal.\n**Fix**: STOP before your first Edit or Write. Send a message that starts with \"Assumptions:\", lists each one, and ends with \"Done when:\" and a check you can run. Do this even when the task looks clear and even when no one will reply; then continue.",
+      "message": "## Lesson: State assumptions and convert vague goals to verifiable targets before coding\nAgents charge ahead on ambiguous requests, picking one interpretation without stating assumptions or asking for clarification. Work gets done toward the wrong goal.\n**Fix**: Before writing code: (1) state assumptions explicitly, (2) ask if the request is ambiguous rather than guessing, (3) convert vague goals to verifiable targets (\"add validation\" becomes \"write failing tests for invalid inputs, then make them pass\") before starting.",
       "summary": "State assumptions and convert vague goals to verifiable targets before coding",
       "problem": "Agents charge ahead on ambiguous requests, picking one interpretation without stating assumptions or asking for clarification. Work gets done toward the wrong goal.",
-      "solution": "STOP before your first Edit or Write. Send a message that starts with \"Assumptions:\", lists each one, and ends with \"Done when:\" and a check you can run. Do this even when the task looks clear and even when no one will reply; then continue."
+      "solution": "Before writing code: (1) state assumptions explicitly, (2) ask if the request is ambiguous rather than guessing, (3) convert vague goals to verifiable targets (\"add validation\" becomes \"write failing tests for invalid inputs, then make them pass\") before starting."
     },
     "01KYTSKJ2PJ50Y0590ZSCK9YEC": {
       "slug": "a-process-that-emits-artifacts-of-the-ki-ac42",
@@ -2017,10 +2017,10 @@
         "severity:quality-debt"
       ],
       "scope": null,
-      "message": "## Lesson: Wire pre-commit hooks at project init: formatter, linter, typecheck, fast tests\nProjects initialized without a pre-commit hook accumulate formatting drift, type errors, and broken tests that only surface at PR review or in CI. Fixing many violations at once creates noisy diffs and is expensive to untangle.\n**Fix**: Any time you create or scaffold a project, adding a pre-commit hook is part of the task, not an optional extra: write `.husky/pre-commit` (or `lefthook.yml`) running format, lint, typecheck and unit tests, and do it before you report the setup as finished.",
+      "message": "## Lesson: Wire pre-commit hooks at project init: formatter, linter, typecheck, fast tests\nProjects initialized without a pre-commit hook accumulate formatting drift, type errors, and broken tests that only surface at PR review or in CI. Fixing many violations at once creates noisy diffs and is expensive to untangle.\n**Fix**: At project init, install a hook runner (Husky, lefthook, or git-native hooks) and wire: (1) auto-formatter in fix mode (prettier/biome/ruff), (2) linter + typechecker as blocking checks, (3) fast unit tests. Exclude e2e and slow integration tests — those belong in CI. Target: hook completes in under 10s.",
       "summary": "Wire pre-commit hooks at project init: formatter, linter, typecheck, fast tests",
       "problem": "Projects initialized without a pre-commit hook accumulate formatting drift, type errors, and broken tests that only surface at PR review or in CI. Fixing many violations at once creates noisy diffs and is expensive to untangle.",
-      "solution": "Any time you create or scaffold a project, adding a pre-commit hook is part of the task, not an optional extra: write `.husky/pre-commit` (or `lefthook.yml`) running format, lint, typecheck and unit tests, and do it before you report the setup as finished."
+      "solution": "At project init, install a hook runner (Husky, lefthook, or git-native hooks) and wire: (1) auto-formatter in fix mode (prettier/biome/ruff), (2) linter + typechecker as blocking checks, (3) fast unit tests. Exclude e2e and slow integration tests — those belong in CI. Target: hook completes in under 10s."
     },
     "01KTH7A3F4P6G02DDD63GXP67Y": {
       "slug": "check-git-status-before-staging-to-catch-7b6b",
@@ -2689,10 +2689,10 @@
         "category:database"
       ],
       "scope": null,
-      "message": "## Lesson: bd commands fail when dolt sql-server holds exclusive lock on embeddeddolt\nAfter upgrading beads CLI or after a server restart, a dolt sql-server process (manually started or idle-monitor managed) holds an exclusive lock on .beads/embeddeddolt. bd CLI in embedded mode requires exclusive file access — the running server causes every bd command to fail with an exclusive lock error\n**Fix**: Do all of these, in order: (1) `bd dolt stop`, then `bd dolt killall` for orphan servers; (2) confirm with `ps aux | grep \"[d]olt sql-server\"` that none remain, and kill any that do; (3) run `bd list` to prove the lock is gone; (4) if the server keeps coming back, set an absolute `data_dir` in `.beads/dolt/config.yaml`. Stopping after step 1 leaves the failure to recur.",
+      "message": "## Lesson: bd commands fail when dolt sql-server holds exclusive lock on embeddeddolt\nAfter upgrading beads CLI or after a server restart, a dolt sql-server process (manually started or idle-monitor managed) holds an exclusive lock on .beads/embeddeddolt. bd CLI in embedded mode requires exclusive file access — the running server causes every bd command to fail with an exclusive lock error\n**Fix**: Run `bd dolt stop`, then `bd dolt killall` for orphan servers, and verify `bd list` works. If the server keeps coming back, set an absolute `data_dir` in `.beads/dolt/config.yaml`.",
       "summary": "bd commands fail when dolt sql-server holds exclusive lock on embeddeddolt",
       "problem": "After upgrading beads CLI or after a server restart, a dolt sql-server process (manually started or idle-monitor managed) holds an exclusive lock on .beads/embeddeddolt. bd CLI in embedded mode requires exclusive file access — the running server causes every bd command to fail with an exclusive lock error",
-      "solution": "Do all of these, in order: (1) `bd dolt stop`, then `bd dolt killall` for orphan servers; (2) confirm with `ps aux | grep \"[d]olt sql-server\"` that none remain, and kill any that do; (3) run `bd list` to prove the lock is gone; (4) if the server keeps coming back, set an absolute `data_dir` in `.beads/dolt/config.yaml`. Stopping after step 1 leaves the failure to recur."
+      "solution": "Run `bd dolt stop`, then `bd dolt killall` for orphan servers, and verify `bd list` works. If the server keeps coming back, set an absolute `data_dir` in `.beads/dolt/config.yaml`."
     },
     "01KR51A3WTTHF1BFF756P260M2": {
       "slug": "block-bare-pytest-calls-always-require-t-a31f",
@@ -3065,10 +3065,10 @@
         "severity:workflow-disruption"
       ],
       "scope": null,
-      "message": "## Lesson: Biome rewrites race VS Code file-watch on .code-workspace files\nBiome's atomic temp+rename rewrite races VS Code's file-watch on .code-workspace, forcing a window reload that drops the open folder\n**Fix**: Whenever you create or edit `biome.json`, exclude `*.code-workspace` in that same edit, even if the repo has no workspace file yet: Biome 2 `\"files\": {\"includes\": [\"**\", \"!**/*.code-workspace\"]}`, Biome 1 `\"files\": {\"ignore\": [\"**/*.code-workspace\"]}`.",
+      "message": "## Lesson: Biome rewrites race VS Code file-watch on .code-workspace files\nBiome's atomic temp+rename rewrite races VS Code's file-watch on .code-workspace, forcing a window reload that drops the open folder\n**Fix**: Exclude `*.code-workspace` in `biome.json`, never in `.gitignore`. Biome 2: `\"files\": {\"includes\": [\"**\", \"!**/*.code-workspace\"]}`. Biome 1: `\"files\": {\"ignore\": [\"**/*.code-workspace\"]}`.",
       "summary": "Biome rewrites race VS Code file-watch on .code-workspace files",
       "problem": "Biome's atomic temp+rename rewrite races VS Code's file-watch on .code-workspace, forcing a window reload that drops the open folder",
-      "solution": "Whenever you create or edit `biome.json`, exclude `*.code-workspace` in that same edit, even if the repo has no workspace file yet: Biome 2 `\"files\": {\"includes\": [\"**\", \"!**/*.code-workspace\"]}`, Biome 1 `\"files\": {\"ignore\": [\"**/*.code-workspace\"]}`."
+      "solution": "Exclude `*.code-workspace` in `biome.json`, never in `.gitignore`. Biome 2: `\"files\": {\"includes\": [\"**\", \"!**/*.code-workspace\"]}`. Biome 1: `\"files\": {\"ignore\": [\"**/*.code-workspace\"]}`."
     },
     "01KR5BQ1RRM862559YJN0YK2EM": {
       "slug": "always-add-timeout-and-p-nocacheprovider-013f",

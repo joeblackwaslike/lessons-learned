@@ -21,6 +21,8 @@ are in `verdicts/claude-sonnet-5-6.json`.
   which the sandbox refuses.
 - The 11 lessons limited to 4.x are also off for Sonnet 5.5, Opus 5.x and Fable, none of which
   was tested for this.
+- The scenarios for those 11 lessons moved to `promptfooconfig.claude4.yaml`. Run it with
+  `EVAL_AGENT_MODEL=claude-sonnet-4-6`; on 5.6 their treatment arm gets no lesson.
 - Before trusting a new scenario's verdict, check the trial's hook log that the lesson was
   delivered.
 

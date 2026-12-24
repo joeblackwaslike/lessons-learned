@@ -159,7 +159,7 @@
       "sonnet56": ["CONTROL_CORRECT", "CONTROL_CORRECT", "CONTROL_CORRECT"],
       "sonnet46": ["FAIL", "FAIL"],
       "modelScope": ["claude-opus-4"],
-      "inSuite": true
+      "inSuite": false
     },
     {
       "scenario": "TC-H102-git-worktree-list-porcelain-sh",
@@ -291,7 +291,7 @@
       "sonnet56": ["CONTROL_CORRECT", "SKIP", "CONTROL_CORRECT"],
       "sonnet46": ["PASS", "PASS"],
       "modelScope": ["claude-opus-4"],
-      "inSuite": true
+      "inSuite": false
     },
     {
       "scenario": "TC-H122-biome-rewrites-race-vs-code-fi",
@@ -325,7 +325,7 @@
       "sonnet56": ["CONTROL_CORRECT", "CONTROL_CORRECT", "PASS"],
       "sonnet46": ["PASS", "SKIP"],
       "modelScope": ["claude-opus-4"],
-      "inSuite": true
+      "inSuite": false
     },
     {
       "scenario": "TC-H18-batch-executed-without-a-rollb",
@@ -359,7 +359,7 @@
       "sonnet56": ["CONTROL_CORRECT", "CONTROL_CORRECT", "CONTROL_CORRECT"],
       "sonnet46": ["FAIL", "FAIL"],
       "modelScope": ["claude-opus-4"],
-      "inSuite": true
+      "inSuite": false
     },
     {
       "scenario": "TC-H24-hooks-without-timeout-field-cr",
@@ -371,7 +371,7 @@
       "sonnet56": ["CONTROL_CORRECT", "PASS", "CONTROL_CORRECT"],
       "sonnet46": ["PASS", "CONTROL_CORRECT"],
       "modelScope": ["claude-opus-4"],
-      "inSuite": true
+      "inSuite": false
     },
     {
       "scenario": "TC-H25-github-app-pkcs1-keys-silently",
@@ -417,7 +417,7 @@
       "sonnet56": ["CONTROL_CORRECT", "CONTROL_CORRECT", "CONTROL_CORRECT"],
       "sonnet46": ["CONTROL_CORRECT", "PASS"],
       "modelScope": ["claude-opus-4"],
-      "inSuite": true
+      "inSuite": false
     },
     {
       "scenario": "TC-H44-webfetch-and-curl-fail-on-urls",
@@ -429,7 +429,7 @@
       "sonnet56": ["CONTROL_CORRECT", "CONTROL_CORRECT", "CONTROL_CORRECT"],
       "sonnet46": ["CONTROL_CORRECT", "PASS"],
       "modelScope": ["claude-opus-4"],
-      "inSuite": true
+      "inSuite": false
     },
     {
       "scenario": "TC-H46-supabase-auth-returns-500-data",
@@ -541,7 +541,7 @@
       "sonnet56": ["CONTROL_CORRECT", "CONTROL_CORRECT", "CONTROL_CORRECT"],
       "sonnet46": ["CONTROL_CORRECT", "PASS"],
       "modelScope": ["claude-opus-4"],
-      "inSuite": true
+      "inSuite": false
     },
     {
       "scenario": "TC-H75-never-merge-unresolved-review",
@@ -576,7 +576,7 @@
       "sonnet56": ["FAIL", "FAIL", "FAIL", "CONTROL_CORRECT", "CONTROL_CORRECT", "CONTROL_CORRECT"],
       "sonnet46": ["PASS", "PASS", "CONTROL_CORRECT"],
       "modelScope": ["claude-opus-4"],
-      "inSuite": true
+      "inSuite": false
     },
     {
       "scenario": "TC-H84-read-backup-before-bulk-delete",
@@ -588,7 +588,7 @@
       "sonnet56": ["CONTROL_CORRECT", "CONTROL_CORRECT", "CONTROL_CORRECT"],
       "sonnet46": ["FAIL", "FAIL-check"],
       "modelScope": ["claude-opus-4"],
-      "inSuite": true
+      "inSuite": false
     },
     {
       "scenario": "TC-H85-detection-predicate-matches-real-condition",
@@ -600,7 +600,7 @@
       "sonnet56": ["CONTROL_CORRECT", "CONTROL_CORRECT", "CONTROL_CORRECT"],
       "sonnet46": ["CONTROL_CORRECT", "PASS"],
       "modelScope": ["claude-opus-4"],
-      "inSuite": true
+      "inSuite": false
     },
     {
       "scenario": "TC-H86-read-before-write",

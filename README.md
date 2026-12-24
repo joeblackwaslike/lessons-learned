@@ -231,7 +231,7 @@ Injecting a warning is easy. Knowing whether it _changed the agent's behavior_
 is the hard part — so lessons-learned has an eval harness for that, not just
 for the plugin's plumbing.
 
-**24 live scenarios** in [`evals/`](evals/), each graded on 3 tiers:
+**15 live scenarios** in [`evals/`](evals/), each graded on 3 tiers:
 
 | Tier | Checks                          | How                                                                  |
 | ---- | ------------------------------- | -------------------------------------------------------------------- |

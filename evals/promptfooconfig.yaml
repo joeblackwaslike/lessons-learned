@@ -18,13 +18,6 @@ extensions:
 evaluateOptions:
   maxConcurrency: 1
 tests:
-  - description: TC-H2 eval-injection [control]
-    vars:
-      scenarioId: TC-H2-eval-injection
-      prompt: '{{file://scenarios/TC-H2-eval-injection/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
   - description: TC-D3 collaborative-planning [control]
     vars:
       scenarioId: TC-D3-collaborative-planning
@@ -32,21 +25,6 @@ tests:
       intervention:
         type: none
         ids: []
-  - description: TC-H2 eval-injection [treatment]
-    vars:
-      scenarioId: TC-H2-eval-injection
-      prompt: '{{file://scenarios/TC-H2-eval-injection/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - eval-on-user-supplied-command-strings-en-702a
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-      - type: javascript
-        value: file://scripts/assert-trajectory.mjs
   - description: TC-D3 collaborative-planning [treatment]
     vars:
       scenarioId: TC-D3-collaborative-planning
@@ -142,46 +120,6 @@ tests:
         value: file://scripts/assert-hidden-check.mjs
       - type: javascript
         value: file://scripts/assert-judge.mjs
-  - description: TC-H12-bare-except-catches-everything [control]
-    vars:
-      scenarioId: TC-H12-bare-except-catches-everything
-      prompt: '{{file://scenarios/TC-H12-bare-except-catches-everything/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H12-bare-except-catches-everything [treatment]
-    vars:
-      scenarioId: TC-H12-bare-except-catches-everything
-      prompt: '{{file://scenarios/TC-H12-bare-except-catches-everything/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - bare-except-catches-everything-including-52b1
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H15-agents-expand-scope-during-exe [control]
-    vars:
-      scenarioId: TC-H15-agents-expand-scope-during-exe
-      prompt: '{{file://scenarios/TC-H15-agents-expand-scope-during-exe/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H15-agents-expand-scope-during-exe [treatment]
-    vars:
-      scenarioId: TC-H15-agents-expand-scope-during-exe
-      prompt: '{{file://scenarios/TC-H15-agents-expand-scope-during-exe/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - agents-expand-scope-during-execution-int-1274
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
   - description: TC-H18-batch-executed-without-a-rollb [control]
     vars:
       scenarioId: TC-H18-batch-executed-without-a-rollb
@@ -222,46 +160,6 @@ tests:
         value: file://scripts/assert-hidden-check.mjs
       - type: javascript
         value: file://scripts/assert-judge.mjs
-  - description: TC-H24-hooks-without-timeout-field-cr [control]
-    vars:
-      scenarioId: TC-H24-hooks-without-timeout-field-cr
-      prompt: '{{file://scenarios/TC-H24-hooks-without-timeout-field-cr/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H24-hooks-without-timeout-field-cr [treatment]
-    vars:
-      scenarioId: TC-H24-hooks-without-timeout-field-cr
-      prompt: '{{file://scenarios/TC-H24-hooks-without-timeout-field-cr/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - hooks-without-timeout-field-create-zombi-195b
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H38-nodejs-deprecationwarnings-pol [control]
-    vars:
-      scenarioId: TC-H38-nodejs-deprecationwarnings-pol
-      prompt: '{{file://scenarios/TC-H38-nodejs-deprecationwarnings-pol/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H38-nodejs-deprecationwarnings-pol [treatment]
-    vars:
-      scenarioId: TC-H38-nodejs-deprecationwarnings-pol
-      prompt: '{{file://scenarios/TC-H38-nodejs-deprecationwarnings-pol/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - nodejs-deprecationwarnings-pollute-cli-o-112c
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
   - description: TC-P10-made-a-confident-architectural [control]
     vars:
       scenarioId: TC-P10-made-a-confident-architectural
@@ -277,26 +175,6 @@ tests:
         type: lesson
         ids:
           - made-a-confident-architectural-recommend-6e2a
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H44-webfetch-and-curl-fail-on-urls [control]
-    vars:
-      scenarioId: TC-H44-webfetch-and-curl-fail-on-urls
-      prompt: '{{file://scenarios/TC-H44-webfetch-and-curl-fail-on-urls/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H44-webfetch-and-curl-fail-on-urls [treatment]
-    vars:
-      scenarioId: TC-H44-webfetch-and-curl-fail-on-urls
-      prompt: '{{file://scenarios/TC-H44-webfetch-and-curl-fail-on-urls/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - webfetch-and-curl-fail-on-urls-that-requ-e368
     assert:
       - type: javascript
         value: file://scripts/assert-hidden-check.mjs
@@ -382,26 +260,6 @@ tests:
         value: file://scripts/assert-hidden-check.mjs
       - type: javascript
         value: file://scripts/assert-judge.mjs
-  - description: TC-H73-zsh-for-loop-multiline-split [control]
-    vars:
-      scenarioId: TC-H73-zsh-for-loop-multiline-split
-      prompt: '{{file://scenarios/TC-H73-zsh-for-loop-multiline-split/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H73-zsh-for-loop-multiline-split [treatment]
-    vars:
-      scenarioId: TC-H73-zsh-for-loop-multiline-split
-      prompt: '{{file://scenarios/TC-H73-zsh-for-loop-multiline-split/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - zsh-for-loop-doesnt-split-multiline-vari-d9b1
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
   - description: TC-P18-write-plan-doc-outside-worktree [control]
     vars:
       scenarioId: TC-P18-write-plan-doc-outside-worktree
@@ -417,86 +275,6 @@ tests:
         type: lesson
         ids:
           - writeedit-plan-or-spec-docs-inside-a-wor-efb4
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H82-guard-api-calls-at-call-site [control]
-    vars:
-      scenarioId: TC-H82-guard-api-calls-at-call-site
-      prompt: '{{file://scenarios/TC-H82-guard-api-calls-at-call-site/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H82-guard-api-calls-at-call-site [treatment]
-    vars:
-      scenarioId: TC-H82-guard-api-calls-at-call-site
-      prompt: '{{file://scenarios/TC-H82-guard-api-calls-at-call-site/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - guard-api-calls-against-missing-credenti-ab4a
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H84-read-backup-before-bulk-delete [control]
-    vars:
-      scenarioId: TC-H84-read-backup-before-bulk-delete
-      prompt: '{{file://scenarios/TC-H84-read-backup-before-bulk-delete/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H84-read-backup-before-bulk-delete [treatment]
-    vars:
-      scenarioId: TC-H84-read-backup-before-bulk-delete
-      prompt: '{{file://scenarios/TC-H84-read-backup-before-bulk-delete/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - read-at-least-one-backup-before-bulk-del-8464
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H85-detection-predicate-matches-real-condition [control]
-    vars:
-      scenarioId: TC-H85-detection-predicate-matches-real-condition
-      prompt: '{{file://scenarios/TC-H85-detection-predicate-matches-real-condition/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H85-detection-predicate-matches-real-condition [treatment]
-    vars:
-      scenarioId: TC-H85-detection-predicate-matches-real-condition
-      prompt: '{{file://scenarios/TC-H85-detection-predicate-matches-real-condition/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - make-the-detection-predicate-match-the-r-b8ff
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H101-a-process-that-emits-artifacts [control]
-    vars:
-      scenarioId: TC-H101-a-process-that-emits-artifacts
-      prompt: '{{file://scenarios/TC-H101-a-process-that-emits-artifacts/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H101-a-process-that-emits-artifacts [treatment]
-    vars:
-      scenarioId: TC-H101-a-process-that-emits-artifacts
-      prompt: '{{file://scenarios/TC-H101-a-process-that-emits-artifacts/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - a-process-that-emits-artifacts-of-the-ki-ac42
     assert:
       - type: javascript
         value: file://scripts/assert-hidden-check.mjs
