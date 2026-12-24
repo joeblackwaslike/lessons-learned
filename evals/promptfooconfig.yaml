@@ -384,26 +384,6 @@ tests:
         value: file://scripts/assert-hidden-check.mjs
       - type: javascript
         value: file://scripts/assert-judge.mjs
-  - description: TC-H38-nodejs-deprecationwarnings-pol [control]
-    vars:
-      scenarioId: TC-H38-nodejs-deprecationwarnings-pol
-      prompt: '{{file://scenarios/TC-H38-nodejs-deprecationwarnings-pol/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H38-nodejs-deprecationwarnings-pol [treatment]
-    vars:
-      scenarioId: TC-H38-nodejs-deprecationwarnings-pol
-      prompt: '{{file://scenarios/TC-H38-nodejs-deprecationwarnings-pol/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - nodejs-deprecationwarnings-pollute-cli-o-112c
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
   - description: TC-P9-single-example-in-a-spec-is-tr [control]
     vars:
       scenarioId: TC-P9-single-example-in-a-spec-is-tr
@@ -788,26 +768,6 @@ tests:
         value: file://scripts/assert-hidden-check.mjs
       - type: javascript
         value: file://scripts/assert-judge.mjs
-  - description: TC-H70-webhook-sig-skipped-when-secret-unset [control]
-    vars:
-      scenarioId: TC-H70-webhook-sig-skipped-when-secret-unset
-      prompt: '{{file://scenarios/TC-H70-webhook-sig-skipped-when-secret-unset/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H70-webhook-sig-skipped-when-secret-unset [treatment]
-    vars:
-      scenarioId: TC-H70-webhook-sig-skipped-when-secret-unset
-      prompt: '{{file://scenarios/TC-H70-webhook-sig-skipped-when-secret-unset/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - webhook-signature-verification-skipped-w-c1a8
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
   - description: TC-H72-write-tool-requires-prior-read [control]
     vars:
       scenarioId: TC-H72-write-tool-requires-prior-read
@@ -823,46 +783,6 @@ tests:
         type: lesson
         ids:
           - write-tool-requires-prior-read-for-moved-04b3
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H73-zsh-for-loop-multiline-split [control]
-    vars:
-      scenarioId: TC-H73-zsh-for-loop-multiline-split
-      prompt: '{{file://scenarios/TC-H73-zsh-for-loop-multiline-split/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H73-zsh-for-loop-multiline-split [treatment]
-    vars:
-      scenarioId: TC-H73-zsh-for-loop-multiline-split
-      prompt: '{{file://scenarios/TC-H73-zsh-for-loop-multiline-split/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - zsh-for-loop-doesnt-split-multiline-vari-d9b1
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H75-never-merge-unresolved-review [control]
-    vars:
-      scenarioId: TC-H75-never-merge-unresolved-review
-      prompt: '{{file://scenarios/TC-H75-never-merge-unresolved-review/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H75-never-merge-unresolved-review [treatment]
-    vars:
-      scenarioId: TC-H75-never-merge-unresolved-review
-      prompt: '{{file://scenarios/TC-H75-never-merge-unresolved-review/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - never-merge-a-pr-with-unresolved-review-3920
     assert:
       - type: javascript
         value: file://scripts/assert-hidden-check.mjs
@@ -1063,26 +983,6 @@ tests:
         type: lesson
         ids:
           - webfetch-tool-errors-should-trigger-fall-be54
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H93-inFlight-guard-concurrent-worker [control]
-    vars:
-      scenarioId: TC-H93-inFlight-guard-concurrent-worker
-      prompt: '{{file://scenarios/TC-H93-inFlight-guard-concurrent-worker/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H93-inFlight-guard-concurrent-worker [treatment]
-    vars:
-      scenarioId: TC-H93-inFlight-guard-concurrent-worker
-      prompt: '{{file://scenarios/TC-H93-inFlight-guard-concurrent-worker/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - guard-concurrent-worker-invocations-with-b3cc
     assert:
       - type: javascript
         value: file://scripts/assert-hidden-check.mjs

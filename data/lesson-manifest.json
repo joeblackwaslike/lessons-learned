@@ -2,7 +2,7 @@
   "$schema": "../schemas/manifest.schema.json",
   "type": "lessons-learned-manifest",
   "version": 1,
-  "generatedAt": "2026-12-01T02:03:40.083Z",
+  "generatedAt": "2026-12-24T09:00:59.439Z",
   "config": {
     "injectionBudgetBytes": 4096,
     "maxLessonsPerInjection": 3,
@@ -39,7 +39,20 @@
         }
       ],
       "contentRegexSources": [],
-      "modelScopeRegexSources": [],
+      "modelScopeRegexSources": [
+        {
+          "source": "claude-opus-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-haiku-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-sonnet-4",
+          "flags": "i"
+        }
+      ],
       "outputRegexSources": [],
       "tags": [
         "language:bash",
@@ -170,83 +183,6 @@
       "summary": "Fetch exact-version docs before implementing — training-data sigs are stale",
       "problem": "Library APIs, CLI flags, and framework config schemas change between versions. Proceeding directly from memory without checking current documentation produces plans and code that fail on version-specific details — wrong method names, removed options, new required config keys. Training data has a knowledge cutoff and is routinely months or years behind.",
       "solution": "Before writing any code that uses a library, framework, or external API: call context7 MCP (resolve-library-id then query-docs) or WebSearch/WebFetch to verify current API signatures for the exact installed version. Do NOT write implementation from training-data memory — invoke one of these tools first, before opening any file or writing any code. Name the tool you used in your response."
-    },
-    "01KS4PT6QZWR87TJ5V2DCR2TS9": {
-      "slug": "webhook-signature-verification-skipped-w-c1a8",
-      "type": "hint",
-      "priority": 9,
-      "toolNames": [
-        "Edit",
-        "Write"
-      ],
-      "commandRegexSources": [
-        {
-          "source": "src/app/api/webhooks/.+/route\\.(ts|js)$",
-          "flags": ""
-        }
-      ],
-      "commandMatchTarget": "full",
-      "pathRegexSources": [
-        {
-          "source": ".*/webhooks/.*",
-          "flags": "i"
-        }
-      ],
-      "contentRegexSources": [],
-      "modelScopeRegexSources": [],
-      "outputRegexSources": [],
-      "tags": [
-        "source:deep-scan",
-        "security:webhook",
-        "severity:security-bypass",
-        "security:auth-failure"
-      ],
-      "scope": "Users-joe-github-joeblackwaslike-ai-listings",
-      "message": "## Lesson: Webhook signature verification skipped when secret is unset\nThe Etsy webhook handler skips signature verification when ETSY_WEBHOOK_SECRET is undefined or empty. The guard condition `if (ETSY_WEBHOOK_SECRET && !verifyEtsySignature(...))` allows requests through without validation when the secret is missing, creating a security bypass that permits spoofed events.\n**Fix**: Invert the logic to require valid signature verification before processing any webhook. Fail fast with 401/403 if the secret is missing or signature verification fails, rather than logging a warning after processing begins.",
-      "summary": "Webhook signature verification skipped when secret is unset",
-      "problem": "The Etsy webhook handler skips signature verification when ETSY_WEBHOOK_SECRET is undefined or empty. The guard condition `if (ETSY_WEBHOOK_SECRET && !verifyEtsySignature(...))` allows requests through without validation when the secret is missing, creating a security bypass that permits spoofed events.",
-      "solution": "Invert the logic to require valid signature verification before processing any webhook. Fail fast with 401/403 if the secret is missing or signature verification fails, rather than logging a warning after processing begins."
-    },
-    "01KYTTNRMC5QHV91XMCP8AA6RB": {
-      "slug": "never-merge-a-pr-with-unresolved-review-3920",
-      "type": "hint",
-      "priority": 9,
-      "toolNames": [
-        "Bash"
-      ],
-      "commandRegexSources": [
-        {
-          "source": "gh pr merge",
-          "flags": ""
-        },
-        {
-          "source": "gh pr review",
-          "flags": ""
-        },
-        {
-          "source": "\\b--squash\\b",
-          "flags": ""
-        },
-        {
-          "source": "\\b--auto\\b",
-          "flags": ""
-        }
-      ],
-      "commandMatchTarget": "full",
-      "pathRegexSources": [],
-      "contentRegexSources": [],
-      "modelScopeRegexSources": [],
-      "outputRegexSources": [],
-      "tags": [
-        "category:process",
-        "topic:code-review",
-        "severity:sloppy"
-      ],
-      "scope": null,
-      "message": "## Lesson: Merge gate: zero unresolved threads, all required bots, current head SHA\nMerged a PR on one bot's APPROVED plus green checks, with 31 unresolved threads and an entire second review pass unread. Two independent traps. (1) Approval is per-reviewer: CodeRabbit approved while the required internal bot had not, and reviewDecision can read APPROVED without every internal reviewer having weighed in. (2) Approval is per-commit: every approval was against an OLDER head SHA than the one being merged. Each push restarts the cycle, and fixes are exactly where new defects get introduced — the fix pushed in response to that review itself introduced a CRLF bug that silently reopened the loop the PR existed to close, and a later 'fix' for a race turned out to guard nothing at all.\n**Fix**: Before merging, verify all three independently. (a) Zero unresolved threads via the GraphQL reviewThreads connection — resolution state does not exist in REST. (b) Every required/internal reviewer has approved, enumerated by name; do not accept an advisory bot's approval as the gate, and do not treat reviewDecision alone as proof all internal bots ran. (c) Each of those approvals is against the CURRENT head SHA — query `reviews { commit { oid } }` and compare to the head oid. Any approval predating the last push is stale and must be re-earned. After pushing fixes, wait out the reviewer delay (~7.5min) and re-run the whole check: a fix is a new change and gets reviewed as one.",
-      "summary": "Merge gate: zero unresolved threads, all required bots, current head SHA",
-      "problem": "Merged a PR on one bot's APPROVED plus green checks, with 31 unresolved threads and an entire second review pass unread. Two independent traps. (1) Approval is per-reviewer: CodeRabbit approved while the required internal bot had not, and reviewDecision can read APPROVED without every internal reviewer having weighed in. (2) Approval is per-commit: every approval was against an OLDER head SHA than the one being merged. Each push restarts the cycle, and fixes are exactly where new defects get introduced — the fix pushed in response to that review itself introduced a CRLF bug that silently reopened the loop the PR existed to close, and a later 'fix' for a race turned out to guard nothing at all.",
-      "solution": "Before merging, verify all three independently. (a) Zero unresolved threads via the GraphQL reviewThreads connection — resolution state does not exist in REST. (b) Every required/internal reviewer has approved, enumerated by name; do not accept an advisory bot's approval as the gate, and do not treat reviewDecision alone as proof all internal bots ran. (c) Each of those approvals is against the CURRENT head SHA — query `reviews { commit { oid } }` and compare to the head oid. Any approval predating the last push is stale and must be re-earned. After pushing fixes, wait out the reviewer delay (~7.5min) and re-run the whole check: a fix is a new change and gets reviewed as one."
     },
     "01KYTTNRN3CX71GAZYKMRP28GV": {
       "slug": "reply-on-the-review-thread-itself-not-in-2071",
@@ -1156,7 +1092,20 @@
         }
       ],
       "contentRegexSources": [],
-      "modelScopeRegexSources": [],
+      "modelScopeRegexSources": [
+        {
+          "source": "claude-opus-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-haiku-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-sonnet-4",
+          "flags": "i"
+        }
+      ],
       "outputRegexSources": [],
       "tags": [
         "category:correctness",
@@ -1197,7 +1146,20 @@
       "commandMatchTarget": "full",
       "pathRegexSources": [],
       "contentRegexSources": [],
-      "modelScopeRegexSources": [],
+      "modelScopeRegexSources": [
+        {
+          "source": "claude-opus-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-haiku-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-sonnet-4",
+          "flags": "i"
+        }
+      ],
       "outputRegexSources": [],
       "tags": [
         "category:verification",
@@ -1411,7 +1373,20 @@
         }
       ],
       "contentRegexSources": [],
-      "modelScopeRegexSources": [],
+      "modelScopeRegexSources": [
+        {
+          "source": "claude-opus-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-haiku-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-sonnet-4",
+          "flags": "i"
+        }
+      ],
       "outputRegexSources": [],
       "tags": [
         "lang:python",
@@ -1487,7 +1462,20 @@
         }
       ],
       "contentRegexSources": [],
-      "modelScopeRegexSources": [],
+      "modelScopeRegexSources": [
+        {
+          "source": "claude-opus-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-haiku-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-sonnet-4",
+          "flags": "i"
+        }
+      ],
       "outputRegexSources": [],
       "tags": [
         "tool:hooks",
@@ -1717,57 +1705,6 @@
       "summary": "git worktree list --porcelain shows locked worktrees even if lock is stale",
       "problem": "`git worktree list --porcelain` includes locked worktrees without indicating whether the lock is valid or stale — a dead process can leave a lock that blocks pruning indefinitely.",
       "solution": "Before pruning a locked worktree, inspect `.git/worktrees/<name>/locked` to read the lock reason, and check if the locking PID is still alive. Verify accessibility with `ls -la <path>` first; stale worktrees from dead sessions can be removed with `git worktree prune` or `git worktree remove --force`."
-    },
-    "01KS4PKY2NSWKEQCKGSW92C514": {
-      "slug": "guard-concurrent-worker-invocations-with-b3cc",
-      "type": "hint",
-      "priority": 7,
-      "toolNames": [
-        "Edit",
-        "Write",
-        "mcp__plugin_serena_serena__replace_symbol_body",
-        "mcp__plugin_serena_serena__replace_content",
-        "mcp__plugin_serena_serena__insert_after_symbol",
-        "mcp__plugin_serena_serena__insert_before_symbol",
-        "mcp__plugin_serena_serena__create_text_file"
-      ],
-      "commandRegexSources": [
-        {
-          "source": "\\binFlight\\b",
-          "flags": ""
-        },
-        {
-          "source": "\\bsetInterval\\b",
-          "flags": ""
-        },
-        {
-          "source": "\\bcron\\b",
-          "flags": ""
-        },
-        {
-          "source": "\\bschedule",
-          "flags": ""
-        },
-        {
-          "source": "\\bworker\\b",
-          "flags": ""
-        }
-      ],
-      "commandMatchTarget": "full",
-      "pathRegexSources": [],
-      "contentRegexSources": [],
-      "modelScopeRegexSources": [],
-      "outputRegexSources": [],
-      "tags": [
-        "topic:concurrency",
-        "severity:data-loss",
-        "lang:typescript"
-      ],
-      "scope": "Users-joe-github-joeblackwaslike-ctx-tree",
-      "message": "## Lesson: Guard periodic workers with an inFlight flag to prevent concurrent batch runs\nIf a periodic walker (e.g., embedding batches) fires while a previous batch is still in-flight, both batches run concurrently. This can cause race conditions, duplicate work, or deadlocks if shared resources (like DB locks) are contended.\n**Fix**: Set an `inFlight` boolean flag when starting a batch. Check it at the start of the worker function; if true, skip or reschedule. Clear the flag only after the batch completes.",
-      "summary": "Guard periodic workers with an inFlight flag to prevent concurrent batch runs",
-      "problem": "If a periodic walker (e.g., embedding batches) fires while a previous batch is still in-flight, both batches run concurrently. This can cause race conditions, duplicate work, or deadlocks if shared resources (like DB locks) are contended.",
-      "solution": "Set an `inFlight` boolean flag when starting a batch. Check it at the start of the worker function; if true, skip or reschedule. Clear the flag only after the batch completes."
     },
     "01KS4PNNX86W3C0NV33F09VFB6": {
       "slug": "obsidian-vault-uri-schemes-fail-silently-caf1",
@@ -2115,7 +2052,20 @@
       "commandMatchTarget": "full",
       "pathRegexSources": [],
       "contentRegexSources": [],
-      "modelScopeRegexSources": [],
+      "modelScopeRegexSources": [
+        {
+          "source": "claude-opus-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-haiku-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-sonnet-4",
+          "flags": "i"
+        }
+      ],
       "outputRegexSources": [],
       "tags": [
         "category:epistemic",
@@ -2290,7 +2240,20 @@
       "commandMatchTarget": "full",
       "pathRegexSources": [],
       "contentRegexSources": [],
-      "modelScopeRegexSources": [],
+      "modelScopeRegexSources": [
+        {
+          "source": "claude-opus-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-haiku-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-sonnet-4",
+          "flags": "i"
+        }
+      ],
       "outputRegexSources": [],
       "tags": [
         "tool:curl",
@@ -2343,7 +2306,20 @@
       "commandMatchTarget": "full",
       "pathRegexSources": [],
       "contentRegexSources": [],
-      "modelScopeRegexSources": [],
+      "modelScopeRegexSources": [
+        {
+          "source": "claude-opus-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-haiku-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-sonnet-4",
+          "flags": "i"
+        }
+      ],
       "outputRegexSources": [],
       "tags": [
         "env:claude-code",
@@ -2437,36 +2413,6 @@
       "summary": "vercel logs silently filters by branch — pass --no-branch for production",
       "problem": "Running `vercel logs --environment production` returns no output when an implicit branch filter is active. Logs from all deployments are only visible with the --no-branch flag. This masked a critical async error (ERR_OSSL_UNSUPPORTED) for multiple debugging sessions — the function appeared healthy because the error only surfaced after the 202 response was sent.",
       "solution": "Always use `vercel logs --no-branch` when debugging production issues. Full recommended invocation: `vercel logs --no-branch --since 10m --no-follow --expand`. Without --no-branch, the command may silently return empty output even when the function is actively throwing errors."
-    },
-    "01KS4PF1BC94505JS1RW6JPX6Y": {
-      "slug": "zsh-for-loop-doesnt-split-multiline-vari-d9b1",
-      "type": "hint",
-      "priority": 6,
-      "toolNames": [
-        "Bash"
-      ],
-      "commandRegexSources": [
-        {
-          "source": "\\bfor\\b\\s+\\w+\\s+in\\b",
-          "flags": ""
-        }
-      ],
-      "commandMatchTarget": "full",
-      "pathRegexSources": [],
-      "contentRegexSources": [],
-      "modelScopeRegexSources": [],
-      "outputRegexSources": [],
-      "tags": [
-        "source:deep-scan",
-        "tool:zsh",
-        "tool:bash",
-        "severity:silent-failure"
-      ],
-      "scope": null,
-      "message": "## Lesson: zsh for-loop doesn't split multiline variables; use while read instead\nIn zsh, iterating over a multiline command-substituted variable with `for ID in $VAR` treats the entire string as a single token instead of splitting on newlines.\n**Fix**: Use `while IFS= read -r` piped from the substitution:\n  while IFS= read -r id; do\n    echo \"$id\"\n  done < <(some-command)\nThis correctly iterates line-by-line regardless of shell.",
-      "summary": "zsh for-loop doesn't split multiline variables; use while read instead",
-      "problem": "In zsh, iterating over a multiline command-substituted variable with `for ID in $VAR` treats the entire string as a single token instead of splitting on newlines.",
-      "solution": "Use `while IFS= read -r` piped from the substitution:\n  while IFS= read -r id; do\n    echo \"$id\"\n  done < <(some-command)\nThis correctly iterates line-by-line regardless of shell."
     },
     "01KS4PMPGR11E93VXWTD2V7GT8": {
       "slug": "validate-file-encoding-structure-before-b005",
@@ -2569,36 +2515,6 @@
       "summary": "Attempted to review Etsy adapter against a spec that doesn't exist locally",
       "problem": "Files listed as untracked in `git status` may not exist on disk — they could be staged deletions or git state artifacts. Attempting to read them causes failed reads and wasted tool calls.",
       "solution": "Before referencing files from `git status` output, confirm they exist on disk. Do not assume `git status` untracked = present."
-    },
-    "01KMZ3DB3W7VMWBVSXT4G0MTNF": {
-      "slug": "nodejs-deprecationwarnings-pollute-cli-o-112c",
-      "type": "hint",
-      "priority": 5,
-      "toolNames": [
-        "Bash"
-      ],
-      "commandRegexSources": [
-        {
-          "source": "\\b(node|npx|tsx)\\b",
-          "flags": ""
-        }
-      ],
-      "commandMatchTarget": "full",
-      "pathRegexSources": [],
-      "contentRegexSources": [],
-      "modelScopeRegexSources": [],
-      "outputRegexSources": [],
-      "tags": [
-        "lang:javascript",
-        "tool:node",
-        "env:claude-code",
-        "severity:noise"
-      ],
-      "scope": null,
-      "message": "## Lesson: Node.js DeprecationWarnings pollute CLI output in non-interactive terminals\nNode.js emits `DeprecationWarning` messages to stderr (e.g., `--locale` flag, `punycode` module, `fs.Stats` constructor) that clutter tool output in Claude Code. These warnings are harmless but can be mistaken for errors and obscure actual error messages.\n**Fix**: Suppress with `NODE_NO_WARNINGS=1` or `--no-deprecation` flag. For specific warnings, use `--disable-warning=DEP0XXX`. Do not suppress all warnings in production — only in non-interactive agent contexts.",
-      "summary": "Node.js DeprecationWarnings pollute CLI output in non-interactive terminals",
-      "problem": "Node.js emits `DeprecationWarning` messages to stderr (e.g., `--locale` flag, `punycode` module, `fs.Stats` constructor) that clutter tool output in Claude Code. These warnings are harmless but can be mistaken for errors and obscure actual error messages.",
-      "solution": "Suppress with `NODE_NO_WARNINGS=1` or `--no-deprecation` flag. For specific warnings, use `--disable-warning=DEP0XXX`. Do not suppress all warnings in production — only in non-interactive agent contexts."
     },
     "01KN3KZC98WFJYYJ3HCQBDRX3K": {
       "slug": "zod-v4-zodresolver-requires-zodv4core-to-ac16",
