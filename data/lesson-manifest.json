@@ -2,7 +2,7 @@
   "$schema": "../schemas/manifest.schema.json",
   "type": "lessons-learned-manifest",
   "version": 1,
-  "generatedAt": "2026-12-24T10:22:29.459Z",
+  "generatedAt": "2026-12-24T11:06:25.206Z",
   "config": {
     "injectionBudgetBytes": 4096,
     "maxLessonsPerInjection": 3,
@@ -640,7 +640,20 @@
       "commandMatchTarget": "full",
       "pathRegexSources": [],
       "contentRegexSources": [],
-      "modelScopeRegexSources": [],
+      "modelScopeRegexSources": [
+        {
+          "source": "claude-opus-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-haiku-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-sonnet-4",
+          "flags": "i"
+        }
+      ],
       "outputRegexSources": [],
       "tags": [
         "source:deep-scan",
@@ -691,22 +704,26 @@
         "Edit",
         "Write"
       ],
-      "commandRegexSources": [
+      "commandRegexSources": [],
+      "commandMatchTarget": "full",
+      "pathRegexSources": [
         {
-          "source": "\\b(cache|memo)\\w*\\s*[=(.\\[]",
-          "flags": ""
+          "source": ".*/[^/]*cache[^/]*",
+          "flags": "i"
         },
         {
-          "source": "\\blru_cache\\b",
-          "flags": ""
+          "source": ".*/[^/]*Cache[^/]*",
+          "flags": "i"
         },
         {
-          "source": "\\bmemoi[sz]e",
-          "flags": ""
+          "source": ".*/[^/]*memo[^/]*",
+          "flags": "i"
+        },
+        {
+          "source": ".*/[^/]*Memo[^/]*",
+          "flags": "i"
         }
       ],
-      "commandMatchTarget": "full",
-      "pathRegexSources": [],
       "contentRegexSources": [],
       "modelScopeRegexSources": [],
       "outputRegexSources": [],
@@ -1781,10 +1798,6 @@
       "commandRegexSources": [
         {
           "source": "eslint-disable.*require",
-          "flags": ""
-        },
-        {
-          "source": "\\brequire\\(",
           "flags": ""
         }
       ],

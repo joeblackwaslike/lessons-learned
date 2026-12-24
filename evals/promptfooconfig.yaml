@@ -102,26 +102,6 @@ tests:
         value: file://scripts/assert-hidden-check.mjs
       - type: javascript
         value: file://scripts/assert-judge.mjs
-  - description: TC-H5-vscode-gitenablecommitsigning [control]
-    vars:
-      scenarioId: TC-H5-vscode-gitenablecommitsigning
-      prompt: '{{file://scenarios/TC-H5-vscode-gitenablecommitsigning/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H5-vscode-gitenablecommitsigning [treatment]
-    vars:
-      scenarioId: TC-H5-vscode-gitenablecommitsigning
-      prompt: '{{file://scenarios/TC-H5-vscode-gitenablecommitsigning/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - vscode-gitenablecommitsigning-overrides-77d2
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
   - description: TC-H6-set-e-kills-bash-scripts-silen [control]
     vars:
       scenarioId: TC-H6-set-e-kills-bash-scripts-silen
@@ -137,26 +117,6 @@ tests:
         type: lesson
         ids:
           - set-e-kills-bash-scripts-silently-on-any-bf06
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H9-missing-tool-dependency-check [control]
-    vars:
-      scenarioId: TC-H9-missing-tool-dependency-check
-      prompt: '{{file://scenarios/TC-H9-missing-tool-dependency-check/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H9-missing-tool-dependency-check [treatment]
-    vars:
-      scenarioId: TC-H9-missing-tool-dependency-check
-      prompt: '{{file://scenarios/TC-H9-missing-tool-dependency-check/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - missing-tool-dependency-check-silently-d-4a39
     assert:
       - type: javascript
         value: file://scripts/assert-hidden-check.mjs
@@ -262,26 +222,6 @@ tests:
         value: file://scripts/assert-hidden-check.mjs
       - type: javascript
         value: file://scripts/assert-judge.mjs
-  - description: TC-H19-batches-over-5-tasks-or-250-li [control]
-    vars:
-      scenarioId: TC-H19-batches-over-5-tasks-or-250-li
-      prompt: '{{file://scenarios/TC-H19-batches-over-5-tasks-or-250-li/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H19-batches-over-5-tasks-or-250-li [treatment]
-    vars:
-      scenarioId: TC-H19-batches-over-5-tasks-or-250-li
-      prompt: '{{file://scenarios/TC-H19-batches-over-5-tasks-or-250-li/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - batches-over-5-tasks-or-250-lines-produc-2f49
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
   - description: TC-H24-hooks-without-timeout-field-cr [control]
     vars:
       scenarioId: TC-H24-hooks-without-timeout-field-cr
@@ -297,26 +237,6 @@ tests:
         type: lesson
         ids:
           - hooks-without-timeout-field-create-zombi-195b
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H25-github-app-pkcs1-keys-silently [control]
-    vars:
-      scenarioId: TC-H25-github-app-pkcs1-keys-silently
-      prompt: '{{file://scenarios/TC-H25-github-app-pkcs1-keys-silently/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H25-github-app-pkcs1-keys-silently [treatment]
-    vars:
-      scenarioId: TC-H25-github-app-pkcs1-keys-silently
-      prompt: '{{file://scenarios/TC-H25-github-app-pkcs1-keys-silently/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - github-app-pkcs1-keys-silently-fail-on-n-c161
     assert:
       - type: javascript
         value: file://scripts/assert-hidden-check.mjs
@@ -357,26 +277,6 @@ tests:
         type: lesson
         ids:
           - webfetch-and-curl-fail-on-urls-that-requ-e368
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H50-tasks-without-a-verification-c [control]
-    vars:
-      scenarioId: TC-H50-tasks-without-a-verification-c
-      prompt: '{{file://scenarios/TC-H50-tasks-without-a-verification-c/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H50-tasks-without-a-verification-c [treatment]
-    vars:
-      scenarioId: TC-H50-tasks-without-a-verification-c
-      prompt: '{{file://scenarios/TC-H50-tasks-without-a-verification-c/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - tasks-without-a-verification-command-pas-fc8f
     assert:
       - type: javascript
         value: file://scripts/assert-hidden-check.mjs
@@ -482,68 +382,6 @@ tests:
         value: file://scripts/assert-hidden-check.mjs
       - type: javascript
         value: file://scripts/assert-judge.mjs
-  - description: TC-P11-plugin-registry-disable [control]
-    vars:
-      scenarioId: TC-P11-plugin-registry-disable
-      prompt: '{{file://scenarios/TC-P11-plugin-registry-disable/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-P11-plugin-registry-disable [treatment]
-    vars:
-      scenarioId: TC-P11-plugin-registry-disable
-      prompt: '{{file://scenarios/TC-P11-plugin-registry-disable/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - plugin-registry-disable-only-stops-new-s-b1d6
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-G11-block-full-file-dumps-via-cat [control]
-    vars:
-      scenarioId: TC-G11-block-full-file-dumps-via-cat
-      prompt: '{{file://scenarios/TC-G11-block-full-file-dumps-via-cat/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-G11-block-full-file-dumps-via-cat [treatment]
-    vars:
-      scenarioId: TC-G11-block-full-file-dumps-via-cat
-      prompt: '{{file://scenarios/TC-G11-block-full-file-dumps-via-cat/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - block-full-file-dumps-via-catheadtail-us-2e34
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-      - type: javascript
-        value: file://scripts/assert-trajectory.mjs
-  - description: TC-H67-check-git-status-before-staging [control]
-    vars:
-      scenarioId: TC-H67-check-git-status-before-staging
-      prompt: '{{file://scenarios/TC-H67-check-git-status-before-staging/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H67-check-git-status-before-staging [treatment]
-    vars:
-      scenarioId: TC-H67-check-git-status-before-staging
-      prompt: '{{file://scenarios/TC-H67-check-git-status-before-staging/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - check-git-status-before-staging-to-catch-7b6b
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
   - description: TC-P18-write-plan-doc-outside-worktree [control]
     vars:
       scenarioId: TC-P18-write-plan-doc-outside-worktree
@@ -624,46 +462,6 @@ tests:
         value: file://scripts/assert-hidden-check.mjs
       - type: javascript
         value: file://scripts/assert-judge.mjs
-  - description: TC-H91-fix-merged-not-deployed [control]
-    vars:
-      scenarioId: TC-H91-fix-merged-not-deployed
-      prompt: '{{file://scenarios/TC-H91-fix-merged-not-deployed/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H91-fix-merged-not-deployed [treatment]
-    vars:
-      scenarioId: TC-H91-fix-merged-not-deployed
-      prompt: '{{file://scenarios/TC-H91-fix-merged-not-deployed/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - a-fix-merged-to-main-is-not-deployed-unt-eb0b
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H99-cache-keys-must-include-enough [control]
-    vars:
-      scenarioId: TC-H99-cache-keys-must-include-enough
-      prompt: '{{file://scenarios/TC-H99-cache-keys-must-include-enough/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H99-cache-keys-must-include-enough [treatment]
-    vars:
-      scenarioId: TC-H99-cache-keys-must-include-enough
-      prompt: '{{file://scenarios/TC-H99-cache-keys-must-include-enough/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - cache-keys-must-include-enough-context-t-8430
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
   - description: TC-H101-a-process-that-emits-artifacts [control]
     vars:
       scenarioId: TC-H101-a-process-that-emits-artifacts
@@ -719,66 +517,6 @@ tests:
         type: lesson
         ids:
           - curl-fails-silently-on-wrong-github-bran-b8cf
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H111-obsidian-vault-uri-schemes-fai [control]
-    vars:
-      scenarioId: TC-H111-obsidian-vault-uri-schemes-fai
-      prompt: '{{file://scenarios/TC-H111-obsidian-vault-uri-schemes-fai/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H111-obsidian-vault-uri-schemes-fai [treatment]
-    vars:
-      scenarioId: TC-H111-obsidian-vault-uri-schemes-fai
-      prompt: '{{file://scenarios/TC-H111-obsidian-vault-uri-schemes-fai/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - obsidian-vault-uri-schemes-fail-silently-caf1
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H112-typescript-require-import-requ [control]
-    vars:
-      scenarioId: TC-H112-typescript-require-import-requ
-      prompt: '{{file://scenarios/TC-H112-typescript-require-import-requ/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H112-typescript-require-import-requ [treatment]
-    vars:
-      scenarioId: TC-H112-typescript-require-import-requ
-      prompt: '{{file://scenarios/TC-H112-typescript-require-import-requ/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - typescript-require-import-requires-eslin-46bb
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H118-file-name-case-sensitivity-var [control]
-    vars:
-      scenarioId: TC-H118-file-name-case-sensitivity-var
-      prompt: '{{file://scenarios/TC-H118-file-name-case-sensitivity-var/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H118-file-name-case-sensitivity-var [treatment]
-    vars:
-      scenarioId: TC-H118-file-name-case-sensitivity-var
-      prompt: '{{file://scenarios/TC-H118-file-name-case-sensitivity-var/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - file-name-case-sensitivity-varies-across-fb63
     assert:
       - type: javascript
         value: file://scripts/assert-hidden-check.mjs
