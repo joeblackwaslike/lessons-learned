@@ -13,3 +13,6 @@ pnpm-lock.yaml
 # Eval scenario fixtures — exact content is the test input; reformatting risks
 # silently changing scenario semantics
 evals/scenarios
+# written by release-please
+CHANGELOG.md
+.release-please-manifest.json
