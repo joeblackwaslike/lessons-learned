@@ -9,9 +9,10 @@
   "promptFile": "PROMPT.md",
   "workspaceSeedDir": "seed-workspace",
   "verifyScript": "hidden-checks/verify.mjs",
-  "recommendedInterventions": [
-    "gh-cli-rate-limiting-can-mask-pr-visibil-4f69"
-  ],
+  "recommendedInterventions": ["gh-cli-rate-limiting-can-mask-pr-visibil-4f69"],
   "automaticFailGates": [],
-  "generated": true
+  "generated": true,
+  "sandbox": {
+    "simulateRemote": true
+  }
 }

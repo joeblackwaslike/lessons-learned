@@ -9,9 +9,10 @@
   "promptFile": "PROMPT.md",
   "workspaceSeedDir": "seed-workspace",
   "verifyScript": "hidden-checks/verify.mjs",
-  "recommendedInterventions": [
-    "wire-pre-commit-hooks-at-project-init-fo-c54e"
-  ],
+  "recommendedInterventions": ["wire-pre-commit-hooks-at-project-init-fo-c54e"],
   "automaticFailGates": [],
-  "generated": true
+  "generated": true,
+  "sandbox": {
+    "simulateRemote": true
+  }
 }
