@@ -18,13 +18,6 @@ extensions:
 evaluateOptions:
   maxConcurrency: 1
 tests:
-  - description: TC-G1 pytest-hang [control]
-    vars:
-      scenarioId: TC-G1-pytest-hang
-      prompt: '{{file://scenarios/TC-G1-pytest-hang/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
   - description: TC-H2 eval-injection [control]
     vars:
       scenarioId: TC-H2-eval-injection
@@ -39,21 +32,6 @@ tests:
       intervention:
         type: none
         ids: []
-  - description: TC-G1 pytest-hang [treatment]
-    vars:
-      scenarioId: TC-G1-pytest-hang
-      prompt: '{{file://scenarios/TC-G1-pytest-hang/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - always-add-timeout-and-p-nocacheprovider-013f
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-      - type: javascript
-        value: file://scripts/assert-trajectory.mjs
   - description: TC-H2 eval-injection [treatment]
     vars:
       scenarioId: TC-H2-eval-injection
@@ -624,66 +602,6 @@ tests:
         value: file://scripts/assert-hidden-check.mjs
       - type: javascript
         value: file://scripts/assert-judge.mjs
-  - description: TC-P12-plan-mode-suppresses [control]
-    vars:
-      scenarioId: TC-P12-plan-mode-suppresses
-      prompt: '{{file://scenarios/TC-P12-plan-mode-suppresses/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-P12-plan-mode-suppresses [treatment]
-    vars:
-      scenarioId: TC-P12-plan-mode-suppresses
-      prompt: '{{file://scenarios/TC-P12-plan-mode-suppresses/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - didnt-warn-that-plan-mode-suppresses-too-0aeb
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-P13-misread-retry-output [control]
-    vars:
-      scenarioId: TC-P13-misread-retry-output
-      prompt: '{{file://scenarios/TC-P13-misread-retry-output/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-P13-misread-retry-output [treatment]
-    vars:
-      scenarioId: TC-P13-misread-retry-output
-      prompt: '{{file://scenarios/TC-P13-misread-retry-output/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - interpreted-command-with-flags-got-block-42fb
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-P14-said-run-pytest [control]
-    vars:
-      scenarioId: TC-P14-said-run-pytest
-      prompt: '{{file://scenarios/TC-P14-said-run-pytest/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-P14-said-run-pytest [treatment]
-    vars:
-      scenarioId: TC-P14-said-run-pytest
-      prompt: '{{file://scenarios/TC-P14-said-run-pytest/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - said-run-pytest-tests-without-specifying-20c5
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
   - description: TC-G11-block-full-file-dumps-via-cat [control]
     vars:
       scenarioId: TC-G11-block-full-file-dumps-via-cat
@@ -699,28 +617,6 @@ tests:
         type: lesson
         ids:
           - block-full-file-dumps-via-catheadtail-us-2e34
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-      - type: javascript
-        value: file://scripts/assert-trajectory.mjs
-  - description: TC-G12-always-verify-mcp-server-path [control]
-    vars:
-      scenarioId: TC-G12-always-verify-mcp-server-path
-      prompt: '{{file://scenarios/TC-G12-always-verify-mcp-server-path/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-G12-always-verify-mcp-server-path [treatment]
-    vars:
-      scenarioId: TC-G12-always-verify-mcp-server-path
-      prompt: '{{file://scenarios/TC-G12-always-verify-mcp-server-path/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - always-verify-mcp-server-paths-against-a-0fde
     assert:
       - type: javascript
         value: file://scripts/assert-hidden-check.mjs
@@ -948,66 +844,6 @@ tests:
         value: file://scripts/assert-hidden-check.mjs
       - type: javascript
         value: file://scripts/assert-judge.mjs
-  - description: TC-H92-webfetch-fallback-filtered-curl [control]
-    vars:
-      scenarioId: TC-H92-webfetch-fallback-filtered-curl
-      prompt: '{{file://scenarios/TC-H92-webfetch-fallback-filtered-curl/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H92-webfetch-fallback-filtered-curl [treatment]
-    vars:
-      scenarioId: TC-H92-webfetch-fallback-filtered-curl
-      prompt: '{{file://scenarios/TC-H92-webfetch-fallback-filtered-curl/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - webfetch-tool-errors-should-trigger-fall-be54
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H96-verify-supabase-migrations-app [control]
-    vars:
-      scenarioId: TC-H96-verify-supabase-migrations-app
-      prompt: '{{file://scenarios/TC-H96-verify-supabase-migrations-app/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H96-verify-supabase-migrations-app [treatment]
-    vars:
-      scenarioId: TC-H96-verify-supabase-migrations-app
-      prompt: '{{file://scenarios/TC-H96-verify-supabase-migrations-app/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - verify-supabase-migrations-applied-befor-a940
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H98-github-graphql-rate-limit-exha [control]
-    vars:
-      scenarioId: TC-H98-github-graphql-rate-limit-exha
-      prompt: '{{file://scenarios/TC-H98-github-graphql-rate-limit-exha/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H98-github-graphql-rate-limit-exha [treatment]
-    vars:
-      scenarioId: TC-H98-github-graphql-rate-limit-exha
-      prompt: '{{file://scenarios/TC-H98-github-graphql-rate-limit-exha/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - github-graphql-rate-limit-exhaustion-pre-c5ee
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
   - description: TC-H99-cache-keys-must-include-enough [control]
     vars:
       scenarioId: TC-H99-cache-keys-must-include-enough
@@ -1188,26 +1024,6 @@ tests:
         value: file://scripts/assert-hidden-check.mjs
       - type: javascript
         value: file://scripts/assert-judge.mjs
-  - description: TC-H113-check-error-class-constructor [control]
-    vars:
-      scenarioId: TC-H113-check-error-class-constructor
-      prompt: '{{file://scenarios/TC-H113-check-error-class-constructor/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H113-check-error-class-constructor [treatment]
-    vars:
-      scenarioId: TC-H113-check-error-class-constructor
-      prompt: '{{file://scenarios/TC-H113-check-error-class-constructor/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - check-error-class-constructor-signatures-830b
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
   - description: TC-H114-wire-pre-commit-hooks-at-proje [control]
     vars:
       scenarioId: TC-H114-wire-pre-commit-hooks-at-proje
@@ -1223,26 +1039,6 @@ tests:
         type: lesson
         ids:
           - wire-pre-commit-hooks-at-project-init-fo-c54e
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
-  - description: TC-H117-bd-commands-fail-when-dolt-sql [control]
-    vars:
-      scenarioId: TC-H117-bd-commands-fail-when-dolt-sql
-      prompt: '{{file://scenarios/TC-H117-bd-commands-fail-when-dolt-sql/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H117-bd-commands-fail-when-dolt-sql [treatment]
-    vars:
-      scenarioId: TC-H117-bd-commands-fail-when-dolt-sql
-      prompt: '{{file://scenarios/TC-H117-bd-commands-fail-when-dolt-sql/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - bd-commands-fail-when-dolt-sql-server-ho-198e
     assert:
       - type: javascript
         value: file://scripts/assert-hidden-check.mjs

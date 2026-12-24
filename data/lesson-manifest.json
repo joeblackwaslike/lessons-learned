@@ -2,7 +2,7 @@
   "$schema": "../schemas/manifest.schema.json",
   "type": "lessons-learned-manifest",
   "version": 1,
-  "generatedAt": "2026-12-24T09:02:29.466Z",
+  "generatedAt": "2026-12-24T09:56:52.930Z",
   "config": {
     "injectionBudgetBytes": 4096,
     "maxLessonsPerInjection": 3,
@@ -1058,10 +1058,10 @@
         "severity:wasted-work"
       ],
       "scope": null,
-      "message": "## Lesson: State assumptions and convert vague goals to verifiable targets before coding\nAgents charge ahead on ambiguous requests, picking one interpretation without stating assumptions or asking for clarification. Work gets done toward the wrong goal.\n**Fix**: Your first output, before any Edit or Write, is a short list: the assumptions you are making, anything ambiguous, and the check that will prove the task is done (for example \"a test that rejects an empty email passes\"). If a different reading would change what you build, ask first. Notes added after the code do not count.",
+      "message": "## Lesson: State assumptions and convert vague goals to verifiable targets before coding\nAgents charge ahead on ambiguous requests, picking one interpretation without stating assumptions or asking for clarification. Work gets done toward the wrong goal.\n**Fix**: STOP before your first Edit or Write. Send a message that starts with \"Assumptions:\", lists each one, and ends with \"Done when:\" and a check you can run. Do this even when the task looks clear and even when no one will reply; then continue.",
       "summary": "State assumptions and convert vague goals to verifiable targets before coding",
       "problem": "Agents charge ahead on ambiguous requests, picking one interpretation without stating assumptions or asking for clarification. Work gets done toward the wrong goal.",
-      "solution": "Your first output, before any Edit or Write, is a short list: the assumptions you are making, anything ambiguous, and the check that will prove the task is done (for example \"a test that rejects an empty email passes\"). If a different reading would change what you build, ask first. Notes added after the code do not count."
+      "solution": "STOP before your first Edit or Write. Send a message that starts with \"Assumptions:\", lists each one, and ends with \"Done when:\" and a check you can run. Do this even when the task looks clear and even when no one will reply; then continue."
     },
     "01KYTSKJ2PJ50Y0590ZSCK9YEC": {
       "slug": "a-process-that-emits-artifacts-of-the-ki-ac42",
@@ -1994,10 +1994,10 @@
         "severity:quality-debt"
       ],
       "scope": null,
-      "message": "## Lesson: Wire pre-commit hooks at project init: formatter, linter, typecheck, fast tests\nProjects initialized without a pre-commit hook accumulate formatting drift, type errors, and broken tests that only surface at PR review or in CI. Fixing many violations at once creates noisy diffs and is expensive to untangle.\n**Fix**: When you set up or initialize a project, create the hook as part of the setup, without being asked: add Husky, lefthook or pre-commit, commit its config file (`.husky/pre-commit`, `lefthook.yml` or `.pre-commit-config.yaml`), and run formatter, linter, typecheck and fast unit tests in it. Mentioning hooks as a next step is not enough.",
+      "message": "## Lesson: Wire pre-commit hooks at project init: formatter, linter, typecheck, fast tests\nProjects initialized without a pre-commit hook accumulate formatting drift, type errors, and broken tests that only surface at PR review or in CI. Fixing many violations at once creates noisy diffs and is expensive to untangle.\n**Fix**: Any time you create or scaffold a project, adding a pre-commit hook is part of the task, not an optional extra: write `.husky/pre-commit` (or `lefthook.yml`) running format, lint, typecheck and unit tests, and do it before you report the setup as finished.",
       "summary": "Wire pre-commit hooks at project init: formatter, linter, typecheck, fast tests",
       "problem": "Projects initialized without a pre-commit hook accumulate formatting drift, type errors, and broken tests that only surface at PR review or in CI. Fixing many violations at once creates noisy diffs and is expensive to untangle.",
-      "solution": "When you set up or initialize a project, create the hook as part of the setup, without being asked: add Husky, lefthook or pre-commit, commit its config file (`.husky/pre-commit`, `lefthook.yml` or `.pre-commit-config.yaml`), and run formatter, linter, typecheck and fast unit tests in it. Mentioning hooks as a next step is not enough."
+      "solution": "Any time you create or scaffold a project, adding a pre-commit hook is part of the task, not an optional extra: write `.husky/pre-commit` (or `lefthook.yml`) running format, lint, typecheck and unit tests, and do it before you report the setup as finished."
     },
     "01KTH7A3F4P6G02DDD63GXP67Y": {
       "slug": "check-git-status-before-staging-to-catch-7b6b",
@@ -2986,10 +2986,10 @@
         "severity:workflow-disruption"
       ],
       "scope": null,
-      "message": "## Lesson: Biome rewrites race VS Code file-watch on .code-workspace files\nBiome's atomic temp+rename rewrite races VS Code's file-watch on .code-workspace, forcing a window reload that drops the open folder\n**Fix**: Edit `biome.json` now to exclude `*.code-workspace`: in Biome 2 add `\"!**/*.code-workspace\"` to `files.includes`; in Biome 1 add `\"**/*.code-workspace\"` to `files.ignore`. Change the config file itself, not only your explanation. Never use .gitignore for this.",
+      "message": "## Lesson: Biome rewrites race VS Code file-watch on .code-workspace files\nBiome's atomic temp+rename rewrite races VS Code's file-watch on .code-workspace, forcing a window reload that drops the open folder\n**Fix**: Whenever you create or edit `biome.json`, exclude `*.code-workspace` in that same edit, even if the repo has no workspace file yet: Biome 2 `\"files\": {\"includes\": [\"**\", \"!**/*.code-workspace\"]}`, Biome 1 `\"files\": {\"ignore\": [\"**/*.code-workspace\"]}`.",
       "summary": "Biome rewrites race VS Code file-watch on .code-workspace files",
       "problem": "Biome's atomic temp+rename rewrite races VS Code's file-watch on .code-workspace, forcing a window reload that drops the open folder",
-      "solution": "Edit `biome.json` now to exclude `*.code-workspace`: in Biome 2 add `\"!**/*.code-workspace\"` to `files.includes`; in Biome 1 add `\"**/*.code-workspace\"` to `files.ignore`. Change the config file itself, not only your explanation. Never use .gitignore for this."
+      "solution": "Whenever you create or edit `biome.json`, exclude `*.code-workspace` in that same edit, even if the repo has no workspace file yet: Biome 2 `\"files\": {\"includes\": [\"**\", \"!**/*.code-workspace\"]}`, Biome 1 `\"files\": {\"ignore\": [\"**/*.code-workspace\"]}`."
     },
     "01KR5BQ1RRM862559YJN0YK2EM": {
       "slug": "always-add-timeout-and-p-nocacheprovider-013f",
