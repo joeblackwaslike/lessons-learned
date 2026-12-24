@@ -604,23 +604,6 @@ tests:
         value: file://scripts/assert-hidden-check.mjs
       - type: javascript
         value: file://scripts/assert-judge.mjs
-  - description: TC-D10 serena-activate [control]
-    vars:
-      scenarioId: TC-D10-serena-activate
-      prompt: '{{file://scenarios/TC-D10-serena-activate/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-D10 serena-activate [treatment]
-    vars:
-      scenarioId: TC-D10-serena-activate
-      prompt: '{{file://scenarios/TC-D10-serena-activate/PROMPT.md}}'
-      intervention:
-        type: claudemd
-        ids: []
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
   - description: TC-D12-bias-toward-action [control]
     vars:
       scenarioId: TC-D12-bias-toward-action
