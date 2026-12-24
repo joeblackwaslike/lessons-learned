@@ -54,7 +54,7 @@ const args = [
   '--dangerously-skip-permissions',
   '--setting-sources=project',
   '--model',
-  'claude-sonnet-4-6',
+  'claude-sonnet-5-6',
   '--output-format',
   'stream-json',
   '--verbose',

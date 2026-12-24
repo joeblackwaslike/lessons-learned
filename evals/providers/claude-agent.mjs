@@ -77,7 +77,7 @@ const JUDGE_SCRIPT = join(EVALS_ROOT, 'scripts', 'judge.mjs');
 
 export default class ClaudeAgentProvider {
   constructor(options = {}) {
-    this.model = options.config?.model ?? options.model ?? 'claude-sonnet-4-6';
+    this.model = options.config?.model ?? options.model ?? 'claude-sonnet-5-6';
     this.timeout = options.config?.timeout ?? options.timeout ?? 300_000;
   }
 
@@ -221,7 +221,7 @@ async function runArm({
     // OAuth session's default model (which silently changed to Opus over this
     // project's life and confounded earlier CONTROL_CORRECT results), while the
     // cache key and judge assumed Sonnet. Resolved `model` defaults to
-    // claude-sonnet-4-6 (override via EVAL_AGENT_MODEL).
+    // claude-sonnet-5-6 (override via EVAL_AGENT_MODEL).
     const claudeArgs = [
       '--print',
       '--dangerously-skip-permissions',
