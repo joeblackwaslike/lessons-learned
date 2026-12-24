@@ -10,7 +10,7 @@ directories (8), the hook dropped the tool (4), or the lesson was disabled (1). 
 from such an arm says nothing about the lesson. Older 4.6 and 5.5 results were probably affected
 the same way, which was not checked.
 
-**Result.** 73 scenarios resolved: 15 confirmed, 9 not needed on 5.6, 8 retired, 39 marked
+**Result.** 73 scenarios resolved: 15 confirmed, 11 not needed on 5.6, 6 retired, 39 marked
 untestable and removed, 2 config entries with no scenario directory. Verdicts, with every trial,
 are in `verdicts/claude-sonnet-5-6.json`.
 
@@ -19,7 +19,7 @@ are in `verdicts/claude-sonnet-5-6.json`.
 - H18 and P18 pass on 5.6 and failed 3 of 3 on 4.6. Both lessons stay.
 - D7 passed both trials that ran. Two others errored because the agent ran `git ls-remote`,
   which the sandbox refuses.
-- The 9 lessons limited to 4.x are also off for Sonnet 5.5, Opus 5.x and Fable, none of which
+- The 11 lessons limited to 4.x are also off for Sonnet 5.5, Opus 5.x and Fable, none of which
   was tested for this.
 - Before trusting a new scenario's verdict, check the trial's hook log that the lesson was
   delivered.

@@ -11,18 +11,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Tested on Claude Sonnet 5.6
 
-Of 97 active lessons, 15 changed what Sonnet 5.6 did in at least 2 of 3 trials, 9 are switched off for models newer than the 4.x line, and 73 have no working eval. 18 of those 73 are scoped to this repository and never fire in an install. Nothing here was tested on Opus, Haiku or Fable. Per-scenario results are in `evals/verdicts/claude-sonnet-5-6.json`.
+Of 99 active lessons, 15 changed what Sonnet 5.6 did in at least 2 of 3 trials, 11 are switched off for models newer than the 4.x line, and 73 have no working eval. 18 of those 73 are scoped to the author's own projects and never fire in an install. Nothing here was tested on Opus, Haiku or Fable. Per-scenario results are in `evals/verdicts/claude-sonnet-5-6.json`.
 
 ### Fixed
 
-- The PreToolUse hook silently ignored `Agent`, `WebFetch`, `ExitPlanMode` and other tool calls, so lessons triggered by them never appeared. If you wired the hooks into `settings.json` by hand, copy the new matcher from `hooks/hooks.json`.
+- The PreToolUse hook silently ignored `Agent`, `Grep`, `WebFetch`, `ExitPlanMode` and Serena tool calls. `Agent` lessons now appear. Lessons with command or path patterns for `WebFetch`, `ExitPlanMode` and Serena tools still cannot match. If you wired the hooks into `settings.json` by hand, copy the new matcher from `hooks/hooks.json`.
 - Shell heredocs failed inside the eval sandbox.
 
 ### Retired or narrowed after the 5.6 run
 
-- 6 lessons archived because Sonnet 4.6 and 5.6 both do the right thing without them.
+- 4 lessons archived because Sonnet 4.6 and 5.6 both do the right thing without them.
 - 2 lessons archived as inaccurate (a deprecated Vercel CLI flag, and a claim that `launchd` leaves `HOME` unset).
-- 9 lessons limited to `claude-opus-4`, which also covers Sonnet and Haiku 4.x. Models newer than that no longer receive them.
+- 11 lessons limited to `claude-opus-4`, which also covers Sonnet and Haiku 4.x. Models newer than that no longer receive them.
 - Commands or config corrected in the GitHub rate limit, `bd dolt` and Biome ignore lessons.
 
 ### Added

@@ -16,7 +16,7 @@
 
 _Real `/lessons:manage` conversation and a real PreToolUse injection, not staged — see [`website/static/demo.tape`](website/static/demo.tape) to reproduce it._
 
-**97 active lessons** · **15 shown to change Claude Sonnet 5.6 behavior** in A/B evals · **37 pages** of docs · **4 platforms** (Claude Code, Codex CLI, Gemini CLI, opencode)
+**99 active lessons** · **15 shown to change Claude Sonnet 5.6 behavior** in A/B evals · **37 pages** of docs · **4 platforms** (Claude Code, Codex CLI, Gemini CLI, opencode)
 
 ```bash
 # Step 1 — add the marketplace (once per machine)
@@ -247,11 +247,11 @@ model would have gotten it right anyway.
 
 Results for Claude Sonnet 5.6, run on 2026-12-24:
 
-| Lessons | Result                                                                          |
-| ------: | ------------------------------------------------------------------------------- |
-|      15 | Changed the agent's behavior in at least 2 of 3 trials                          |
-|       9 | Not needed on 5.6, so only 4.x models still receive them                        |
-|      73 | No working eval yet (18 are scoped to this repository and never reach installs) |
+| Lessons | Result                                                         |
+| ------: | -------------------------------------------------------------- |
+|      15 | Changed the agent's behavior in at least 2 of 3 trials         |
+|      11 | Not needed on 5.6, so only 4.x models still receive them       |
+|      73 | No working eval yet (18 are tied to the author's own projects) |
 
 Opus, Haiku and Fable were not tested. Per-scenario results are in
 [`claude-sonnet-5-6.json`](evals/verdicts/claude-sonnet-5-6.json).

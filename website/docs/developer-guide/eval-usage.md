@@ -39,7 +39,7 @@ Type `/eval` in Claude Code for an interactive session that handles the full wor
 ```bash
 cd evals
 
-# Full suite — all 87 scenario pairs (174 arms; runs serially, control before treatment)
+# Full suite — all scenario pairs (174 arms; runs serially, control before treatment)
 npm run eval
 
 # Smoke test — TC-H3 + TC-G1 only (≈5–8 min)

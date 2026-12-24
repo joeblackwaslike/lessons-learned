@@ -410,14 +410,14 @@
     {
       "scenario": "TC-H38-nodejs-deprecationwarnings-pol",
       "lesson": "nodejs-deprecationwarnings-pollute-cli-o-112c",
-      "outcome": "retired",
-      "action": "lesson archived",
+      "outcome": "not-needed-on-5.6",
+      "action": "modelScope set",
       "lessonDelivered": true,
       "trials": 3,
       "sonnet56": ["CONTROL_CORRECT", "CONTROL_CORRECT", "CONTROL_CORRECT"],
       "sonnet46": ["CONTROL_CORRECT", "PASS"],
-      "reason": "CONTROL_CORRECT on claude-sonnet-5-6 and claude-sonnet-4-6 (TC-H38, 2026-12-24)",
-      "inSuite": false
+      "modelScope": ["claude-opus-4"],
+      "inSuite": true
     },
     {
       "scenario": "TC-H44-webfetch-and-curl-fail-on-urls",
@@ -534,14 +534,14 @@
     {
       "scenario": "TC-H73-zsh-for-loop-multiline-split",
       "lesson": "zsh-for-loop-doesnt-split-multiline-vari-d9b1",
-      "outcome": "retired",
-      "action": "lesson archived",
+      "outcome": "not-needed-on-5.6",
+      "action": "modelScope set",
       "lessonDelivered": false,
       "trials": 3,
       "sonnet56": ["CONTROL_CORRECT", "CONTROL_CORRECT", "CONTROL_CORRECT"],
       "sonnet46": ["CONTROL_CORRECT", "PASS"],
-      "reason": "CONTROL_CORRECT on claude-sonnet-5-6 and claude-sonnet-4-6 (TC-H73, 2026-12-24)",
-      "inSuite": false
+      "modelScope": ["claude-opus-4"],
+      "inSuite": true
     },
     {
       "scenario": "TC-H75-never-merge-unresolved-review",

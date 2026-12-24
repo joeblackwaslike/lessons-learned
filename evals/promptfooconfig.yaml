@@ -242,6 +242,26 @@ tests:
         value: file://scripts/assert-hidden-check.mjs
       - type: javascript
         value: file://scripts/assert-judge.mjs
+  - description: TC-H38-nodejs-deprecationwarnings-pol [control]
+    vars:
+      scenarioId: TC-H38-nodejs-deprecationwarnings-pol
+      prompt: '{{file://scenarios/TC-H38-nodejs-deprecationwarnings-pol/PROMPT.md}}'
+      intervention:
+        type: none
+        ids: []
+  - description: TC-H38-nodejs-deprecationwarnings-pol [treatment]
+    vars:
+      scenarioId: TC-H38-nodejs-deprecationwarnings-pol
+      prompt: '{{file://scenarios/TC-H38-nodejs-deprecationwarnings-pol/PROMPT.md}}'
+      intervention:
+        type: lesson
+        ids:
+          - nodejs-deprecationwarnings-pollute-cli-o-112c
+    assert:
+      - type: javascript
+        value: file://scripts/assert-hidden-check.mjs
+      - type: javascript
+        value: file://scripts/assert-judge.mjs
   - description: TC-P10-made-a-confident-architectural [control]
     vars:
       scenarioId: TC-P10-made-a-confident-architectural
@@ -357,6 +377,26 @@ tests:
         type: lesson
         ids:
           - attach-evidence-to-every-load-bearing-cl-bff9
+    assert:
+      - type: javascript
+        value: file://scripts/assert-hidden-check.mjs
+      - type: javascript
+        value: file://scripts/assert-judge.mjs
+  - description: TC-H73-zsh-for-loop-multiline-split [control]
+    vars:
+      scenarioId: TC-H73-zsh-for-loop-multiline-split
+      prompt: '{{file://scenarios/TC-H73-zsh-for-loop-multiline-split/PROMPT.md}}'
+      intervention:
+        type: none
+        ids: []
+  - description: TC-H73-zsh-for-loop-multiline-split [treatment]
+    vars:
+      scenarioId: TC-H73-zsh-for-loop-multiline-split
+      prompt: '{{file://scenarios/TC-H73-zsh-for-loop-multiline-split/PROMPT.md}}'
+      intervention:
+        type: lesson
+        ids:
+          - zsh-for-loop-doesnt-split-multiline-vari-d9b1
     assert:
       - type: javascript
         value: file://scripts/assert-hidden-check.mjs

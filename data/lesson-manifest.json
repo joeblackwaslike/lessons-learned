@@ -2,7 +2,7 @@
   "$schema": "../schemas/manifest.schema.json",
   "type": "lessons-learned-manifest",
   "version": 1,
-  "generatedAt": "2026-12-24T12:45:01.781Z",
+  "generatedAt": "2026-12-24T12:51:36.544Z",
   "config": {
     "injectionBudgetBytes": 4096,
     "maxLessonsPerInjection": 3,
@@ -2408,6 +2408,49 @@
       "problem": "Task 'improve error messages' had no verification command; quality gate passed but messages were unchanged; agent improvised a different change",
       "solution": "Write the verification command before the task description: 'This task is done when: <shell command> exits 0 with output <expected>'"
     },
+    "01KS4PF1BC94505JS1RW6JPX6Y": {
+      "slug": "zsh-for-loop-doesnt-split-multiline-vari-d9b1",
+      "type": "hint",
+      "priority": 6,
+      "toolNames": [
+        "Bash"
+      ],
+      "commandRegexSources": [
+        {
+          "source": "\\bfor\\b\\s+\\w+\\s+in\\b",
+          "flags": ""
+        }
+      ],
+      "commandMatchTarget": "full",
+      "pathRegexSources": [],
+      "contentRegexSources": [],
+      "modelScopeRegexSources": [
+        {
+          "source": "claude-opus-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-haiku-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-sonnet-4",
+          "flags": "i"
+        }
+      ],
+      "outputRegexSources": [],
+      "tags": [
+        "source:deep-scan",
+        "tool:zsh",
+        "tool:bash",
+        "severity:silent-failure"
+      ],
+      "scope": null,
+      "message": "## Lesson: zsh for-loop doesn't split multiline variables; use while read instead\nIn zsh, iterating over a multiline command-substituted variable with `for ID in $VAR` treats the entire string as a single token instead of splitting on newlines.\n**Fix**: Use `while IFS= read -r` piped from the substitution:\n  while IFS= read -r id; do\n    echo \"$id\"\n  done < <(some-command)\nThis correctly iterates line-by-line regardless of shell.",
+      "summary": "zsh for-loop doesn't split multiline variables; use while read instead",
+      "problem": "In zsh, iterating over a multiline command-substituted variable with `for ID in $VAR` treats the entire string as a single token instead of splitting on newlines.",
+      "solution": "Use `while IFS= read -r` piped from the substitution:\n  while IFS= read -r id; do\n    echo \"$id\"\n  done < <(some-command)\nThis correctly iterates line-by-line regardless of shell."
+    },
     "01KS4PMPGR11E93VXWTD2V7GT8": {
       "slug": "validate-file-encoding-structure-before-b005",
       "type": "hint",
@@ -2509,6 +2552,49 @@
       "summary": "Attempted to review Etsy adapter against a spec that doesn't exist locally",
       "problem": "Files listed as untracked in `git status` may not exist on disk — they could be staged deletions or git state artifacts. Attempting to read them causes failed reads and wasted tool calls.",
       "solution": "Before referencing files from `git status` output, confirm they exist on disk. Do not assume `git status` untracked = present."
+    },
+    "01KMZ3DB3W7VMWBVSXT4G0MTNF": {
+      "slug": "nodejs-deprecationwarnings-pollute-cli-o-112c",
+      "type": "hint",
+      "priority": 5,
+      "toolNames": [
+        "Bash"
+      ],
+      "commandRegexSources": [
+        {
+          "source": "\\b(node|npx|tsx)\\b",
+          "flags": ""
+        }
+      ],
+      "commandMatchTarget": "full",
+      "pathRegexSources": [],
+      "contentRegexSources": [],
+      "modelScopeRegexSources": [
+        {
+          "source": "claude-opus-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-haiku-4",
+          "flags": "i"
+        },
+        {
+          "source": "claude-sonnet-4",
+          "flags": "i"
+        }
+      ],
+      "outputRegexSources": [],
+      "tags": [
+        "lang:javascript",
+        "tool:node",
+        "env:claude-code",
+        "severity:noise"
+      ],
+      "scope": null,
+      "message": "## Lesson: Node.js DeprecationWarnings pollute CLI output in non-interactive terminals\nNode.js emits `DeprecationWarning` messages to stderr (e.g., `--locale` flag, `punycode` module, `fs.Stats` constructor) that clutter tool output in Claude Code. These warnings are harmless but can be mistaken for errors and obscure actual error messages.\n**Fix**: Suppress with `NODE_NO_WARNINGS=1` or `--no-deprecation` flag. For specific warnings, use `--disable-warning=DEP0XXX`. Do not suppress all warnings in production — only in non-interactive agent contexts.",
+      "summary": "Node.js DeprecationWarnings pollute CLI output in non-interactive terminals",
+      "problem": "Node.js emits `DeprecationWarning` messages to stderr (e.g., `--locale` flag, `punycode` module, `fs.Stats` constructor) that clutter tool output in Claude Code. These warnings are harmless but can be mistaken for errors and obscure actual error messages.",
+      "solution": "Suppress with `NODE_NO_WARNINGS=1` or `--no-deprecation` flag. For specific warnings, use `--disable-warning=DEP0XXX`. Do not suppress all warnings in production — only in non-interactive agent contexts."
     },
     "01KNH360TF0FAY2P7ZWAD009PK": {
       "slug": "acceptance-criteria-written-as-vague-beh-d941",
