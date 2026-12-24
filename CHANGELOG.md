@@ -9,6 +9,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Tested on Claude Sonnet 5.6
+
+Of 97 active lessons, 15 changed what Sonnet 5.6 did in at least 2 of 3 trials, 9 are switched off for models newer than the 4.x line, and 73 have no working eval. 18 of those 73 are scoped to this repository and never fire in an install. Nothing here was tested on Opus, Haiku or Fable. Per-scenario results are in `evals/verdicts/claude-sonnet-5-6.json`.
+
+### Fixed
+
+- The PreToolUse hook silently ignored `Agent`, `WebFetch`, `ExitPlanMode` and other tool calls, so lessons triggered by them never appeared. If you wired the hooks into `settings.json` by hand, copy the new matcher from `hooks/hooks.json`.
+- Shell heredocs failed inside the eval sandbox.
+
+### Retired or narrowed after the 5.6 run
+
+- 6 lessons archived because Sonnet 4.6 and 5.6 both do the right thing without them.
+- 2 lessons archived as inaccurate (a deprecated Vercel CLI flag, and a claim that `launchd` leaves `HOME` unset).
+- 9 lessons limited to `claude-opus-4`, which also covers Sonnet and Haiku 4.x. Models newer than that no longer receive them.
+- Commands or config corrected in the GitHub rate limit, `bd dolt` and Biome ignore lessons.
+
 ### Added
 
 - **`modelScope` field** — regex array matched against the running model ID, so a lesson that a newer model no longer needs can stay pinned to the older generations (`["claude-sonnet-4"]`). Empty, or an undetectable model, fires everywhere. Claude tier names expand downward. Hooks read the model from the hook input, the transcript tail, or a full-ID `settings.json` default; `LESSONS_LEARNED_MODEL` overrides it.

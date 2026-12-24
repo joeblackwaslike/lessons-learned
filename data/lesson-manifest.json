@@ -2,7 +2,7 @@
   "$schema": "../schemas/manifest.schema.json",
   "type": "lessons-learned-manifest",
   "version": 1,
-  "generatedAt": "2026-12-24T11:06:25.206Z",
+  "generatedAt": "2026-12-24T12:45:01.781Z",
   "config": {
     "injectionBudgetBytes": 4096,
     "maxLessonsPerInjection": 3,
@@ -2509,36 +2509,6 @@
       "summary": "Attempted to review Etsy adapter against a spec that doesn't exist locally",
       "problem": "Files listed as untracked in `git status` may not exist on disk — they could be staged deletions or git state artifacts. Attempting to read them causes failed reads and wasted tool calls.",
       "solution": "Before referencing files from `git status` output, confirm they exist on disk. Do not assume `git status` untracked = present."
-    },
-    "01KN3KZC98WFJYYJ3HCQBDRX3K": {
-      "slug": "zod-v4-zodresolver-requires-zodv4core-to-ac16",
-      "type": "hint",
-      "priority": 5,
-      "toolNames": [
-        "Bash"
-      ],
-      "commandRegexSources": [
-        {
-          "source": "\\b(zod|zodResolver)\\b",
-          "flags": ""
-        }
-      ],
-      "commandMatchTarget": "full",
-      "pathRegexSources": [],
-      "contentRegexSources": [],
-      "modelScopeRegexSources": [],
-      "outputRegexSources": [],
-      "tags": [
-        "lang:javascript",
-        "topic:forms",
-        "topic:validation",
-        "severity:error"
-      ],
-      "scope": null,
-      "message": "## Lesson: Zod v4 zodResolver needs zod/v4/core — v3/v4 resolvers aren't interchangeable\nUsing zodResolver from @hookform/resolvers with Zod v4 schemas fails because the resolver expects zod/v4/core to be importable and the schema types differ between v3 and v4. Mixing versions produces runtime type mismatches.\n**Fix**: Ensure @hookform/resolvers is updated to a version that supports Zod v4, and import zodResolver from @hookform/resolvers/zod. Do not mix Zod v3 and v4 schemas in the same form.",
-      "summary": "Zod v4 zodResolver needs zod/v4/core — v3/v4 resolvers aren't interchangeable",
-      "problem": "Using zodResolver from @hookform/resolvers with Zod v4 schemas fails because the resolver expects zod/v4/core to be importable and the schema types differ between v3 and v4. Mixing versions produces runtime type mismatches.",
-      "solution": "Ensure @hookform/resolvers is updated to a version that supports Zod v4, and import zodResolver from @hookform/resolvers/zod. Do not mix Zod v3 and v4 schemas in the same form."
     },
     "01KNH360TF0FAY2P7ZWAD009PK": {
       "slug": "acceptance-criteria-written-as-vague-beh-d941",

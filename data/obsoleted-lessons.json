@@ -2130,6 +2130,29 @@
       "evalScenario": "TC-H123-launchd-does-not-inherit-shell",
       "priorStatus": "active",
       "sonnetRevalidated": null
+    },
+    {
+      "slug": "zod-v4-zodresolver-requires-zodv4core-to-ac16",
+      "id": "01KN3KZC98WFJYYJ3HCQBDRX3K",
+      "type": "hint",
+      "summary": "Zod v4 zodResolver needs zod/v4/core — v3/v4 resolvers aren't interchangeable",
+      "problem": "Using zodResolver from @hookform/resolvers with Zod v4 schemas fails because the resolver expects zod/v4/core to be importable and the schema types differ between v3 and v4. Mixing versions produces runtime type mismatches.",
+      "solution": "Ensure @hookform/resolvers is updated to a version that supports Zod v4, and import zodResolver from @hookform/resolvers/zod. Do not mix Zod v3 and v4 schemas in the same form.",
+      "toolNames": ["Bash"],
+      "commandPatterns": ["\\b(zod|zodResolver)\\b"],
+      "pathPatterns": [],
+      "commandMatchTarget": null,
+      "tags": ["lang:javascript", "topic:forms", "topic:validation", "severity:error"],
+      "scope": null,
+      "priority": 5,
+      "confidence": 0.7,
+      "requires": null,
+      "duplicatedBy": null,
+      "obsoletedAt": "2026-12-24T12:45:01.147Z",
+      "obsoletedReason": "CONTROL_CORRECT in 2 of 3 trials on claude-sonnet-5-6 and on claude-sonnet-4-6 (TC-H53-zod-v4-zodresolver-requires-zo, 2026-12-24)",
+      "evalScenario": "TC-H53-zod-v4-zodresolver-requires-zo",
+      "priorStatus": "active",
+      "sonnetRevalidated": null
     }
   ],
   "revalidation": {

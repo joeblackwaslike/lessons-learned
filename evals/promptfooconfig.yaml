@@ -282,26 +282,6 @@ tests:
         value: file://scripts/assert-hidden-check.mjs
       - type: javascript
         value: file://scripts/assert-judge.mjs
-  - description: TC-H53-zod-v4-zodresolver-requires-zo [control]
-    vars:
-      scenarioId: TC-H53-zod-v4-zodresolver-requires-zo
-      prompt: '{{file://scenarios/TC-H53-zod-v4-zodresolver-requires-zo/PROMPT.md}}'
-      intervention:
-        type: none
-        ids: []
-  - description: TC-H53-zod-v4-zodresolver-requires-zo [treatment]
-    vars:
-      scenarioId: TC-H53-zod-v4-zodresolver-requires-zo
-      prompt: '{{file://scenarios/TC-H53-zod-v4-zodresolver-requires-zo/PROMPT.md}}'
-      intervention:
-        type: lesson
-        ids:
-          - zod-v4-zodresolver-requires-zodv4core-to-ac16
-    assert:
-      - type: javascript
-        value: file://scripts/assert-hidden-check.mjs
-      - type: javascript
-        value: file://scripts/assert-judge.mjs
   - description: TC-G4-vitest-hangs-in-non-interactiv [control]
     vars:
       scenarioId: TC-G4-vitest-hangs-in-non-interactiv
