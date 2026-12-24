@@ -57,7 +57,7 @@ evals/
 ```bash
 cd evals
 
-# Full suite (87 control + 87 treatment arms)
+# Full suite
 npm run eval
 
 # Smoke test (TC-H3 + TC-G1 only, fast)
